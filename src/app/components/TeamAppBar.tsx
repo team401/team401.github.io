@@ -1,6 +1,16 @@
 "use client";
 
 import * as React from "react";
+import AppBar from "@mui/material/AppBar";
+import Box from "@mui/material/Box";
+import Toolbar from "@mui/material/Toolbar";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+import MenuIcon from "@mui/icons-material/Menu";
+import Container from "@mui/material/Container";
+import Button from "@mui/material/Button";
+import Drawer from "@mui/material/Drawer";
+import { Divider, List, ListItemButton, ListItemText } from "@mui/material";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -27,44 +37,20 @@ export default function TeamAppBar() {
   ];
 
   const [open, setOpen] = React.useState(false);
-  const menuRef = React.useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setOpen(false);
+  const toggleDrawer =
+    (open: boolean) => (event: React.KeyboardEvent | React.MouseEvent) => {
+      if (
+        event &&
+        event.type === "keydown" &&
+        ((event as React.KeyboardEvent).key === "Tab" ||
+          (event as React.KeyboardEvent).key === "Shift")
+      ) {
+        return;
       }
+
+      setOpen(open);
     };
-
-    if (open) {
-      document.addEventListener("mousedown", handleClickOutside);
-      return () => document.removeEventListener("mousedown", handleClickOutside);
-    }
-  }, [open]);
-
-  React.useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
-  const toggleDrawer = (state: boolean) => (event: React.KeyboardEvent | React.MouseEvent) => {
-    if (
-      event &&
-      event.type === "keydown" &&
-      ((event as React.KeyboardEvent).key === "Tab" ||
-        (event as React.KeyboardEvent).key === "Shift")
-    ) {
-      return;
-    }
-
-    setOpen(state);
-  };
 
   const logoImage = (
     <RespImage
@@ -77,144 +63,132 @@ export default function TeamAppBar() {
   );
 
   return (
-    <>
-      <header
-        style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: 64,
-          backgroundColor: "var(--color-secondary)",
-          zIndex: 1000,
-          display: "flex",
-          alignItems: "center",
-        }}
-      >
-        <nav className="container" style={{ display: "flex", alignItems: "center", height: "100%", padding: 0 }}>
+    <AppBar position="fixed" style={{ background: "secondary" }}>
+      <Container disableGutters maxWidth={false}>
+        <Toolbar disableGutters>
+          <Link
+            href="/"
+            style={{ display: "inline-flex", alignItems: "center" }}
+          >
+            <Box
+              sx={{
+                display: { xs: "none", lg: "flex" },
+                paddingLeft: 2,
+                width: "auto",
+                flex: "0 0 auto",
+              }}
+            >
+              {logoImage}
+            </Box>
+          </Link>
+          <Drawer anchor="left" open={open} onClose={toggleDrawer(false)}>
+            <List
+              component="nav"
+              onClick={toggleDrawer(false)}
+              sx={{ minWidth: 200 }}
+            >
+              {pages.map((page) => (
+                <Box key={page.title}>
+                  <Link href={page.path} style={{ textDecoration: "none" }}>
+                    <ListItemButton>
+                      <ListItemText
+                        primary={page.title}
+                        slotProps={{
+                          primary: {
+                            sx: {
+                              fontSize: 18,
+                              fontWeight:
+                                page.path === pathname ? "800" : "400",
+                              color: "text.secondary",
+                            },
+                          },
+                        }}
+                        sx={{
+                          textDecoration:
+                            page.path === pathname ? "underline" : "none",
+                        }}
+                      />
+                    </ListItemButton>
+                  </Link>
+                  <Divider />
+                </Box>
+              ))}
+            </List>
+          </Drawer>
+          <Box sx={{ flexGrow: 1, display: { xs: "flex", lg: "none" } }}>
+            <IconButton
+              size="large"
+              aria-label="open menu"
+              aria-controls="menu-appbar"
+              aria-haspopup="true"
+              onClick={toggleDrawer(true)}
+              color="inherit"
+            >
+              <MenuIcon />
+            </IconButton>
+          </Box>
           <Link
             href="/"
             style={{
               display: "inline-flex",
               alignItems: "center",
               textDecoration: "none",
-              flexShrink: 0,
             }}
           >
-            <div
-              style={{
-                display: "none",
-                paddingLeft: 8,
-                flexShrink: 0,
+            <Box
+              sx={{
+                display: { xs: "flex", lg: "none" },
+                width: "auto",
+                flex: "0 0 auto",
               }}
             >
               {logoImage}
-            </div>
+            </Box>
           </Link>
-
-          <button
-            className="md:display-none"
-            style={{
-              display: "flex",
-              marginRight: 8,
-            }}
-            aria-label="open menu"
-            aria-controls="menu-appbar"
-            aria-haspopup="true"
-            onClick={toggleDrawer(true)}
-          >
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="white">
-              <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
-            </svg>
-          </button>
-
-          <div
-            style={{
-              display: "none",
+          <Typography
+            variant="h5"
+            noWrap
+            component="a"
+            sx={{
+              mr: 2,
+              display: { xs: "flex", lg: "none" },
               flexGrow: 1,
+              fontFamily: "monospace",
+              fontWeight: 700,
+              letterSpacing: ".3rem",
+              color: "inherit",
+              textDecoration: "none",
             }}
-          >
+          ></Typography>
+          <Box sx={{ flexGrow: 1, display: { xs: "none", lg: "flex" } }}>
             {pages.map((page) => (
-              <div key={page.path}>
-                {page.path !== "/" && (
-                  <Link
-                    href={page.path}
-                    style={{
-                      textDecoration: page.path === pathname ? "underline" : "none",
-                      color: "white",
-                      fontWeight: page.path === pathname ? 800 : 400,
-                      padding: "8px 12px",
-                      display: "block",
-                      textAlign: "center",
-                      fontSize: "0.875rem",
-                    }}
-                    onClick={() => setOpen(false)}
-                  >
-                    {page.title}
+              <Box key={page.path}>
+                {page.path === "/" ? null : (
+                  <Link href={page.path} style={{ textDecoration: "none" }}>
+                    <Button
+                      onClick={toggleDrawer(false)}
+                      size="large"
+                      sx={{
+                        my: 0,
+                        py: 0,
+                        color: "white",
+                        display: "block",
+                        textAlign: "center",
+                        fontWeight: page.path == pathname ? "800" : "400",
+                        textDecoration:
+                          page.path === pathname ? "underline" : "none",
+                      }}
+                    >
+                      {page.title}
+                    </Button>
                   </Link>
                 )}
-              </div>
+              </Box>
             ))}
-          </div>
-
-          <Link
-            href="/"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              textDecoration: "none",
-              flexShrink: 0,
-            }}
-          >
-            <div
-              style={{
-                display: "none",
-                flexShrink: 0,
-              }}
-            >
-              {logoImage}
-            </div>
-          </Link>
-        </nav>
-      </header>
-
-      <div
-        ref={menuRef}
-        style={{
-          position: "fixed",
-          top: 64,
-          left: 0,
-          bottom: 0,
-          backgroundColor: "white",
-          zIndex: 999,
-          display: open ? "block" : "none",
-          width: 280,
-        }}
-      >
-        <nav onClick={toggleDrawer(false)}>
-          <div style={{ padding: 16 }}>
-            {pages.map((page) => (
-              <div key={page.title}>
-                <Link
-                  href={page.path}
-                  style={{
-                    textDecoration: page.path === pathname ? "underline" : "none",
-                    color: "var(--color-text-secondary)",
-                    fontSize: 18,
-                    fontWeight: page.path === pathname ? 800 : 400,
-                    display: "block",
-                    padding: "8px 0",
-                  }}
-                >
-                  {page.title}
-                </Link>
-                <hr style={{ border: "none", borderTop: "1px solid #ddd", margin: 0 }} />
-              </div>
-            ))}
-          </div>
-        </nav>
-      </div>
-    </>
+          </Box>
+        </Toolbar>
+      </Container>
+    </AppBar>
   );
 }
 

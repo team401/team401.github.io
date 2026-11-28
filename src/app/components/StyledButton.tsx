@@ -1,4 +1,5 @@
-import { ReactNode } from "react";
+import { Button, Link, Typography } from "@mui/material";
+import React, { ReactNode } from "react";
 
 type btnProps = {
   link: string;
@@ -8,20 +9,28 @@ type btnProps = {
 };
 
 export default function StyledButton(props: btnProps) {
-  const className = [
-    "link-btn",
-    props.small ? "link-btn-small" : "link-btn-large",
-  ].join(" ");
-
   return (
-    <a
+    <Button
+      component={Link}
       href={props.link}
       key={props.key}
       target="_blank"
-      rel="noopener noreferrer"
-      className={className}
+      size={props.small ? "medium" : "large"}
+      variant="contained"
+      sx={{ mb: 0, mt: 2, mx: 2 }}
     >
-      {props.title}
-    </a>
+      <Typography
+        variant={props.small ? "h6" : "h5"}
+        align="left"
+        color="white"
+        component="h1"
+        sx={{
+          textAlign: "center",
+          p: 0,
+          m: 0
+        }}>
+        {props.title}
+      </Typography>
+    </Button>
   );
 }

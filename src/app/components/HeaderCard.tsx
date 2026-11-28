@@ -1,4 +1,7 @@
-import { PropsWithChildren, ReactNode } from "react";
+import React, { ReactNode } from "react";
+import { Card, Stack, Typography } from "@mui/material";
+import Grid from "@mui/material/Grid";
+import { PropsWithChildren } from "react";
 
 import StyledButton from "./StyledButton";
 
@@ -14,24 +17,38 @@ type HeaderCardProps = {
 
 export default function HeaderCard(props: PropsWithChildren<HeaderCardProps>) {
   return (
-    <>
-      <div className="card" style={{ marginBottom: 24, padding: 24 }}>
-        <h1
-          className="card-title-centered"
-          style={{ paddingBottom: 8, textAlign: "center" }}
-        >
+    <Grid size={12}>
+      <Card sx={{ mb: 4, p: 2, mx: 0 }}>
+        <Typography
+          variant="h4"
+          align="left"
+          component="h1"
+          sx={{
+            color: "text.secondary",
+            paddingBottom: 2,
+            textAlign: "center"
+          }}>
           {props.title}
-        </h1>
-        <div
-          style={{
-            color: "var(--color-text-secondary)",
-            fontSize: "1rem",
-            lineHeight: 1.5,
-          }}
-        >
+        </Typography>
+        <Typography
+          variant="h6"
+          align="left"
+          component="div"
+          sx={{
+            color: "text.secondary",
+            "& p": { m: 0, font: "inherit" },
+            "& p + p": { mt: 2 }
+          }}>
           {props.children}
-        </div>
-        <div className="link-btn-row">
+        </Typography>
+        <Stack
+          direction="row"
+          sx={{
+            justifyContent: "center",
+            alignContent: "center",
+            pb: 0,
+            mb: 0
+          }}>
           {props.buttons?.map((button) => (
             <StyledButton
               link={button.link}
@@ -39,8 +56,8 @@ export default function HeaderCard(props: PropsWithChildren<HeaderCardProps>) {
               title={button.title}
             />
           ))}
-        </div>
-      </div>
-    </>
+        </Stack>
+      </Card>
+    </Grid>
   );
 }

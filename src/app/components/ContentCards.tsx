@@ -1,3 +1,4 @@
+import { Card, Grid, Link, Typography } from "@mui/material";
 import type { PropsWithChildren, ReactNode } from "react";
 
 import RespImage from "./RespImage";
@@ -7,34 +8,47 @@ export function ContentCard({
   title,
 }: PropsWithChildren<{ title: ReactNode }>) {
   return (
-    <div className="card" style={{ marginBottom: 16, padding: 16 }}>
-      <h3
-        className="card-title-centered"
-        style={{ paddingBottom: 4, textAlign: "center" }}
-      >
+    <Card sx={{ mb: 3, p: 2, mx: 0 }}>
+      <Typography
+        variant="h4"
+        align="left"
+        component="h1"
+        sx={{
+          color: "text.secondary",
+          textAlign: "center",
+          paddingBottom: 1
+        }}>
         {title}
-      </h3>
+      </Typography>
       {children}
-    </div>
+    </Card>
   );
 }
 
 export function ContentCardLead(props: PropsWithChildren<unknown>) {
   return (
-    <div
-      className="typography-h5"
-      style={{ color: "var(--color-text-secondary)" }}
-    >
+    <Typography
+      variant="h5"
+      align="left"
+      component="div"
+      sx={{
+        color: "text.secondary",
+        "& p": { m: 0, font: "inherit" },
+        "& p + p": { mt: 2 }
+      }}>
       {props.children}
-    </div>
+    </Typography>
   );
 }
 
-export function ContentCardGrid(props: PropsWithChildren<{ padded?: boolean }>) {
+export function ContentCardGrid({
+  children,
+  padded = false,
+}: PropsWithChildren<{ padded?: boolean }>) {
   return (
-    <div className="row-spaced" style={{ paddingTop: props.padded ? 4 : 0 }}>
-      {props.children}
-    </div>
+    <Grid container sx={{ pt: padded ? 1 : 0 }} size={12}>
+      {children}
+    </Grid>
   );
 }
 
@@ -43,21 +57,38 @@ export function ContentCardGridItem({
   title,
 }: PropsWithChildren<{ title: ReactNode }>) {
   return (
-    <div
-      className="two-col-layout"
-      style={{
-        gridColumn: "span 1",
-      }}
-    >
-      <div style={{ margin: 4, padding: 4 }}>
-        <h5 style={{ color: "var(--color-primary)", margin: 0 }}>
+    <Grid
+      container
+      size={{
+        md: 6,
+        sm: 12,
+        xs: 12
+      }}>
+      <Grid
+        container
+        sx={{
+          justifyItems: "start",
+          justifyContent: "start",
+          flexDirection: "column",
+          m: 1,
+          p: 1
+        }}>
+        <Typography variant="h5" align="left" component="h1" color="primary">
           {title}
-        </h5>
-        <div style={{ color: "var(--color-text-secondary)" }}>
+        </Typography>
+        <Typography
+          variant="h6"
+          align="left"
+          component="div"
+          sx={{
+            color: "text.secondary",
+            "& p": { m: 0, font: "inherit" },
+            "& p + p": { mt: 2 }
+          }}>
           {children}
-        </div>
-      </div>
-    </div>
+        </Typography>
+      </Grid>
+    </Grid>
   );
 }
 
@@ -74,26 +105,39 @@ export function Resource({
   title: ReactNode;
 }>) {
   return (
-    <div
-      style={{
-        gridColumn: `span 1`,
-        padding: 8,
-        minWidth: 0,
+    <Grid
+      size={{
+        md: 6,
+        xs: 12
       }}
+      sx={{ minWidth: 0, p: 2 }}
     >
-      <a href={link} target="_blank" rel="noopener noreferrer">
-        <h5 style={{ color: "var(--color-text-secondary)", margin: 0 }}>
+      <Link href={link} target="_blank" sx={{ display: "block" }}>
+        <Typography variant="h5" align="left" component="h1">
           {title}
-        </h5>
-      </a>
-      <div style={{ color: "var(--color-text-secondary)", overflowWrap: "anywhere" }}>
+        </Typography>
+      </Link>
+      <Typography
+        variant="h6"
+        align="left"
+        component="div"
+        sx={{
+          color: "text.secondary",
+          overflowWrap: "anywhere",
+          "& p": { m: 0, font: "inherit" },
+          "& p + p": { mt: 2 }
+        }}>
         {children}
-      </div>
+      </Typography>
       {img && (
-        <a href={link} target="_blank" rel="noopener noreferrer" style={{ display: "block", width: "100%", marginTop: 4 }}>
+        <Link
+          href={link}
+          target="_blank"
+          sx={{ display: "block", width: "100%", mt: 1 }}
+        >
           <RespImage src={img} loading={loading} sizes="(max-width: 900px) 100vw, 50vw" />
-        </a>
+        </Link>
       )}
-    </div>
+    </Grid>
   );
 }

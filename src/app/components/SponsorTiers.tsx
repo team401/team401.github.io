@@ -1,3 +1,4 @@
+import { Box, Divider, Grid, Link, Typography } from "@mui/material";
 import { Children, cloneElement, isValidElement } from "react";
 import type { PropsWithChildren, ReactElement, ReactNode } from "react";
 
@@ -20,15 +21,49 @@ export function SponsorTier({
   });
 
   return (
-    <div style={{ width: "100%" }}>
-      <div className="tier-heading" style={{ paddingTop: 24, paddingBottom: 4 }}>
-        {name}
-      </div>
-      <hr className="tier-divider" />
-      <div className="sponsor-grid">
+    <Box sx={{
+      width: "100%"
+    }}>
+      <Grid
+        container
+        sx={{
+          width: "100%",
+          justifyContent: "center",
+          pt: 6,
+          pb: 1
+        }}
+        size={{
+          lg: 12
+        }}>
+        <Typography
+          variant="h4"
+          align="left"
+          component="h1"
+          sx={{
+            color: "text.secondary"
+          }}
+        >
+          {name}
+        </Typography>
+      </Grid>
+      <Divider
+        sx={{
+          mb: 6,
+          borderBottomWidth: 2,
+          background: "text.secondary",
+        }}
+      />
+      <Grid
+        container
+        columnSpacing={12}
+        sx={{
+          justifyContent: "center",
+          alignItems: "center",
+          pb: 4
+        }}>
         {sponsors}
-      </div>
-    </div>
+      </Grid>
+    </Box>
   );
 }
 
@@ -45,24 +80,27 @@ export function Sponsor({
   name: string;
   sponsorTierSize?: number;
 }) {
-  const xsCols = Math.ceil(sponsorTierSize / 2);
-  const smCols = Math.max(1, sponsorTierSize - 1);
-  const mdCols = sponsorTierSize;
-
   return (
-    <div
-      className="sponsor-item"
-      style={{
-        gridColumn: `span ${xsCols}`,
+    <Grid
+      container
+      sx={{
+        justifyContent: "center",
+        alignItems: "center",
+        width: "100%",
+        pb: 4
       }}
-    >
-      <a href={link} target="_blank" rel="noopener noreferrer" aria-label={name}>
+      size={{
+        xs: 12 / Math.ceil(sponsorTierSize / 2),
+        sm: 12 / (sponsorTierSize - 1),
+        md: 12 / sponsorTierSize
+      }}>
+      <Link href={link} target="_blank" aria-label={name}>
         <RespImage
           src={img}
           loading={loading}
           sizes={(10 - sponsorTierSize) * 25 + "vw"}
         />
-      </a>
-    </div>
+      </Link>
+    </Grid>
   );
 }

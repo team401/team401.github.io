@@ -28,13 +28,13 @@ jobs:
         env:
           NEXT_PUBLIC_CALENDAR_KEY: ${{ secrets.NEXT_PUBLIC_CALENDAR_KEY }}
 
-      # Bundle size budget: fail if total client JS exceeds 1000 KiB uncompressed
+      # Bundle size budget: fail if total client JS exceeds 1400 KiB uncompressed
       - name: Check bundle size budget
         run: |
           TOTAL=$(find .cloudflare/output/v1/workers/default/assets -name "*.js" -type f -exec stat -c %s {} + 2>/dev/null | awk '{s+=$1} END {printf "%.0f", s/1024}')
           echo "Total client JavaScript: ${TOTAL} KiB uncompressed"
-          if [ "$TOTAL" -gt 1000 ]; then
-            echo "::error::Client JavaScript bundle exceeds 1000 KiB budget (current: ${TOTAL} KiB)"
+          if [ "$TOTAL" -gt 1400 ]; then
+            echo "::error::Client JavaScript bundle exceeds 1400 KiB budget (current: ${TOTAL} KiB)"
             exit 1
           fi
 

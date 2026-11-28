@@ -1,3 +1,13 @@
+import {
+  Box,
+  Card,
+  CardActions,
+  CardContent,
+  Link,
+  Paper,
+  Typography,
+} from "@mui/material";
+import Grid from "@mui/material/Grid";
 import type { PropsWithChildren, ReactNode } from "react";
 
 import RespImage from "./RespImage";
@@ -5,9 +15,14 @@ import StyledButton from "./StyledButton";
 
 export function ImageTextGrid(props: PropsWithChildren<unknown>) {
   return (
-    <div className="row-spaced">
+    <Grid
+      container
+      rowSpacing={{ xs: 0, md: 5 }}
+      columnSpacing={{ xs: 0, md: 2 }}
+      sx={{ pt: 0, mt: 0 }}
+    >
       {props.children}
-    </div>
+    </Grid>
   );
 }
 
@@ -27,48 +42,110 @@ export function ImageTextSection({
 }>) {
   if (link && actionTitle) {
     return (
-      <div className="two-col-layout" style={{ paddingTop: 20 }}>
-        <div className="two-col-img" style={{ textAlign: "center" }}>
-          <a href={link} target="_blank" rel="noopener noreferrer">
+      <Grid container columnSpacing={{ xs: 0, md: 3 }} sx={{ pt: 5 }}>
+        <Grid
+          size={{ xs: 12, md: 6 }}
+          sx={{
+            marginBottom: { xs: 1, md: 0 },
+            textAlign: "center"
+          }}>
+          <Link href={link} target="_blank">
             <RespImage src={img} loading={loading} />
-          </a>
-        </div>
-        <div className="two-col-content">
-          <div className="card robot-card">
-            <div className="card-content">
-              <h3 className="card-title" style={{ color: "var(--color-text-secondary)" }}>
+          </Link>
+        </Grid>
+        <Grid size={{ xs: 12, md: 6 }} sx={{
+          marginBottom: { xs: 5, md: 0 }
+        }}>
+          <Card
+            sx={{
+              minHeight: "100%",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              mx: 0,
+              p: 1,
+            }}
+          >
+            <CardContent sx={{ minHeight: "100%" }}>
+              <Typography
+                variant="h4"
+                align="left"
+                component="h1"
+                sx={{
+                  color: "text.secondary",
+                  paddingBottom: 2
+                }}>
                 {title}
-              </h3>
-              <div className="typography-body1-large">
+              </Typography>
+              <Typography
+                variant="body1"
+                align="left"
+                component="div"
+                sx={{
+                  color: "text.secondary",
+                  fontSize: "large",
+                  "& p": { m: 0, font: "inherit" },
+                  "& p + p": { mt: 2 }
+                }}>
                 {children}
-              </div>
-            </div>
-            <div className="card-actions">
-              <div className="card-actions-inner">
+              </Typography>
+            </CardContent>
+            <CardActions sx={{ p: 0 }}>
+              <Box
+                sx={{
+                  justifyContent: "center",
+                  textAlign: "center",
+                  minWidth: "100%",
+                  px: 0,
+                  pb: 1
+                }}>
                 <StyledButton link={link} title={actionTitle} />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+              </Box>
+            </CardActions>
+          </Card>
+        </Grid>
+      </Grid>
     );
   }
 
   return (
-    <div className="two-col-layout">
-      <div className="two-col-img">
+    <Grid container>
+      <Grid
+        size={{ xs: 12, md: 6 }}
+        sx={{
+          maxWidth: "100%",
+          marginBottom: { xs: 1, md: 0 }
+        }}>
         <RespImage src={img} loading={loading} />
-      </div>
-      <div className="two-col-content">
-        <div className="paper">
-          <h3 className="card-title" style={{ color: "var(--color-text-secondary)" }}>
+      </Grid>
+      <Grid size={{ xs: 12, md: 6 }} sx={{
+        marginBottom: { xs: 6, md: 0 }
+      }}>
+        <Paper sx={{ p: 3, minHeight: "100%" }}>
+          <Typography
+            variant="h4"
+            align="left"
+            component="h1"
+            sx={{
+              color: "text.secondary",
+              paddingBottom: 2
+            }}>
             {title}
-          </h3>
-          <div className="typography-body1-large">
+          </Typography>
+          <Typography
+            variant="body1"
+            align="left"
+            component="div"
+            sx={{
+              color: "text.secondary",
+              fontSize: "large",
+              "& p": { m: 0, font: "inherit" },
+              "& p + p": { mt: 2 }
+            }}>
             {children}
-          </div>
-        </div>
-      </div>
-    </div>
+          </Typography>
+        </Paper>
+      </Grid>
+    </Grid>
   );
 }
