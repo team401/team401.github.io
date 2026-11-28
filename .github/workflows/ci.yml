@@ -62,14 +62,21 @@ jobs:
       - name: Verify optimized image outputs
         run: |
           MISSING=0
-          while IFS= read -r entry; do
-            if [ ! -f "public/_optimized${entry}/640.webp" ] && [ ! -f "public/_optimized${entry}/640.avif" ]; then
-              echo "Missing optimized variants for: ${entry}"
-              MISSING=$((MISSING + 1))
-            fi
-          done < <(node -e "const m = require('./src/generated/image-metadata.ts'); console.log(Object.keys(m).join('\n'))") 2>/dev/null || true
-          if [ "$MISSING" -gt 0 ]; then
-            echo "::error::${MISSING} images are missing optimized variants"
-            exit 1
-          fi
-          echo "All manifest images have optimized variants"
+          node -e '
+            const m = require("./src/generated/image-metadata.ts").default;
+            const entries = Object.keys(m);
+            let missing = 0;
+            for (const entry of entries) {
+              const webp = `public/_optimized${entry}/640.webp`;
+              const avif = `public/_optimized${entry}/640.avif`;
+              if (!require("fs").existsSync(webp) && !require("fs").existsSync(avif)) {
+                console.log("Missing optimized variants for: " + entry);
+                missing++;
+              }
+            }
+            if (missing > 0) {
+              console.error(missing + " images are missing optimized variants");
+              process.exit(1);
+            }
+            console.log("All " + entries.length + " manifest images have optimized variants");
+          '
