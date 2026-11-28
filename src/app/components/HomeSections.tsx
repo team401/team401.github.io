@@ -1,5 +1,3 @@
-import { Box, Container, Paper, Typography } from "@mui/material";
-import Grid from "@mui/material/Grid";
 import type { PropsWithChildren, ReactNode } from "react";
 
 import RespImage from "./RespImage";
@@ -13,49 +11,41 @@ export function HomePage(props: PropsWithChildren<unknown>) {
         priority
         intrinsicWidth={5866}
         intrinsicHeight={3300}
-        quality={80}
       />
-      <Container maxWidth="lg" sx={{ pt: 0 }}>
-        <Box
-          sx={{
-            textAlign: "center",
-            pt: 0
-          }}>
-          <Grid container rowSpacing={5} columnSpacing={2}>
-            {props.children}
-          </Grid>
-        </Box>
-      </Container>
+      <div className="container" style={{ paddingTop: 0 }}>
+        <div className="two-col-layout">
+          {props.children}
+        </div>
+      </div>
     </>
   );
 }
 
 export function HomeHeading() {
   return (
-    <Grid size={12}>
-      <Typography
-        variant="h3"
-        align="center"
-        component="h1"
-        sx={{
-          m: 2,
+    <>
+      <h1
+        className="typography-h3"
+        style={{
+          margin: 16,
           fontWeight: 800,
-          color: "primary.main",
+          color: "var(--color-primary)",
+          textAlign: "center",
         }}
       >
         FRC Team 401: Copperhead Robotics
-      </Typography>
-      <Typography
-        variant="h4"
-        align="center"
-        component="h1"
-        sx={{
-          color: "text.secondary",
-          m: 1
-        }}>
+      </h1>
+      <h2
+        className="typography-h4"
+        style={{
+          color: "var(--color-text-secondary)",
+          margin: 8,
+          textAlign: "center",
+        }}
+      >
         &quot;Docendo Discimus&quot; - By Teaching, We Learn.
-      </Typography>
-    </Grid>
+      </h2>
+    </>
   );
 }
 
@@ -65,38 +55,20 @@ export function HomeSection({
   title,
 }: PropsWithChildren<{ img: string; title: ReactNode }>) {
   return (
-    <Grid container sx={{ pt: 0 }}>
-      <Grid size={{ xs: 12, md: 6 }} sx={{
-        maxWidth: "100%"
-      }}>
-        <RespImage src={img} loading="eager" />
-      </Grid>
-      <Grid size={{ xs: 12, md: 6 }}>
-        <Paper sx={{ p: 3, minHeight: "100%" }}>
-          <Typography
-            variant="h4"
-            align="left"
-            component="h1"
-            sx={{
-              color: "text.secondary",
-              paddingBottom: 2
-            }}>
+    <div className="two-col-layout">
+      <div className="two-col-img">
+        <RespImage src={img} loading="lazy" />
+      </div>
+      <div className="two-col-content">
+        <div className="paper">
+          <h3 className="card-title" style={{ color: "var(--color-text-secondary)" }}>
             {title}
-          </Typography>
-          <Typography
-            variant="body1"
-            align="left"
-            component="div"
-            sx={{
-              color: "text.secondary",
-              fontSize: "large",
-              "& p": { m: 0, font: "inherit" },
-              "& p + p": { mt: 2 }
-            }}>
+          </h3>
+          <div className="typography-body1-large">
             {children}
-          </Typography>
-        </Paper>
-      </Grid>
-    </Grid>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
