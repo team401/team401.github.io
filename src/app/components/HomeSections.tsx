@@ -1,5 +1,3 @@
-import { Box, Container, Paper, Typography } from "@mui/material";
-import Grid from "@mui/material/Grid";
 import type { PropsWithChildren, ReactNode } from "react";
 
 import RespImage from "./RespImage";
@@ -14,47 +12,23 @@ export function HomePage(props: PropsWithChildren<unknown>) {
         intrinsicWidth={5866}
         intrinsicHeight={3300}
       />
-      <Container maxWidth="lg" sx={{ pt: 0 }}>
-        <Box
-          sx={{
-            textAlign: "center",
-            pt: 0
-          }}>
-          <Grid container rowSpacing={5} columnSpacing={2}>
-            {props.children}
-          </Grid>
-        </Box>
-      </Container>
+      <div className="container home-page">
+        <div className="grid g-home">{props.children}</div>
+      </div>
     </>
   );
 }
 
 export function HomeHeading() {
   return (
-    <Grid size={12}>
-      <Typography
-        variant="h3"
-        align="center"
-        component="h1"
-        sx={{
-          m: 2,
-          fontWeight: 800,
-          color: "primary.main",
-        }}
-      >
+    <div className="span-12">
+      <h1 className="t-h3 home-title">
         FRC Team 401: Copperhead Robotics
-      </Typography>
-      <Typography
-        variant="h4"
-        align="center"
-        component="h1"
-        sx={{
-          color: "text.secondary",
-          m: 1
-        }}>
+      </h1>
+      <h1 className="t-h4 home-tagline">
         &quot;Docendo Discimus&quot; - By Teaching, We Learn.
-      </Typography>
-    </Grid>
+      </h1>
+    </div>
   );
 }
 
@@ -64,38 +38,18 @@ export function HomeSection({
   title,
 }: PropsWithChildren<{ img: string; title: ReactNode }>) {
   return (
-    <Grid container sx={{ pt: 0 }}>
-      <Grid size={{ xs: 12, md: 6 }} sx={{
-        maxWidth: "100%"
-      }}>
+    <div className="grid g-section">
+      <div className="half section__media">
         <RespImage src={img} loading="eager" />
-      </Grid>
-      <Grid size={{ xs: 12, md: 6 }}>
-        <Paper sx={{ p: 3, minHeight: "100%" }}>
-          <Typography
-            variant="h4"
-            align="left"
-            component="h1"
-            sx={{
-              color: "text.secondary",
-              paddingBottom: 2
-            }}>
-            {title}
-          </Typography>
-          <Typography
-            variant="body1"
-            align="left"
-            component="div"
-            sx={{
-              color: "text.secondary",
-              fontSize: "large",
-              "& p": { m: 0, font: "inherit" },
-              "& p + p": { mt: 2 }
-            }}>
+      </div>
+      <div className="half">
+        <div className="paper">
+          <h1 className="t-h4 section__title">{title}</h1>
+          <div className="t-body1 t-body1--large rich home-section__text">
             {children}
-          </Typography>
-        </Paper>
-      </Grid>
-    </Grid>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

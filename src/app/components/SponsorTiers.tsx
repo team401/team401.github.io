@@ -1,4 +1,3 @@
-import { Box, Divider, Grid, Link, Typography } from "@mui/material";
 import { Children, cloneElement, isValidElement } from "react";
 import type { PropsWithChildren, ReactElement, ReactNode } from "react";
 
@@ -21,49 +20,13 @@ export function SponsorTier({
   });
 
   return (
-    <Box sx={{
-      width: "100%"
-    }}>
-      <Grid
-        container
-        sx={{
-          width: "100%",
-          justifyContent: "center",
-          pt: 6,
-          pb: 1
-        }}
-        size={{
-          lg: 12
-        }}>
-        <Typography
-          variant="h4"
-          align="left"
-          component="h1"
-          sx={{
-            color: "text.secondary"
-          }}
-        >
-          {name}
-        </Typography>
-      </Grid>
-      <Divider
-        sx={{
-          mb: 6,
-          borderBottomWidth: 2,
-          background: "text.secondary",
-        }}
-      />
-      <Grid
-        container
-        columnSpacing={12}
-        sx={{
-          justifyContent: "center",
-          alignItems: "center",
-          pb: 4
-        }}>
-        {sponsors}
-      </Grid>
-    </Box>
+    <div className="sponsor-tier">
+      <div className="tier-heading">
+        <h1 className="t-h4">{name}</h1>
+      </div>
+      <hr className="tier-divider" />
+      <div className="sponsor-grid">{sponsors}</div>
+    </div>
   );
 }
 
@@ -80,27 +43,28 @@ export function Sponsor({
   name: string;
   sponsorTierSize?: number;
 }) {
+  const tierClass =
+    sponsorTierSize === 3
+      ? " sponsor-item--silver"
+      : sponsorTierSize >= 4
+        ? " sponsor-item--copper"
+        : " sponsor-item--gold";
+
   return (
-    <Grid
-      container
-      sx={{
-        justifyContent: "center",
-        alignItems: "center",
-        width: "100%",
-        pb: 4
-      }}
-      size={{
-        xs: 12 / Math.ceil(sponsorTierSize / 2),
-        sm: 12 / (sponsorTierSize - 1),
-        md: 12 / sponsorTierSize
-      }}>
-      <Link href={link} target="_blank" aria-label={name}>
+    <div className={"sponsor-item" + tierClass}>
+      <a
+        href={link}
+        target="_blank"
+        rel="noreferrer"
+        className="sponsor-link"
+        aria-label={name}
+      >
         <RespImage
           src={img}
           loading={loading}
           sizes={(10 - sponsorTierSize) * 25 + "vw"}
         />
-      </Link>
-    </Grid>
+      </a>
+    </div>
   );
 }

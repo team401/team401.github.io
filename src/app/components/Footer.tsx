@@ -1,83 +1,72 @@
-"use client";
-
 import * as React from "react";
-import Container from "@mui/material/Container";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import Link from "@mui/material/Link";
-import Stack from "@mui/material/Stack";
-import GitHubIcon from "@mui/icons-material/GitHub";
-import InstagramIcon from "@mui/icons-material/Instagram";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import TwitterIcon from "@mui/icons-material/Twitter";
-import YoutubeIcon from "@mui/icons-material/YouTube";
-import theme from "../theme";
+
+import {
+  FacebookIcon,
+  GitHubIcon,
+  InstagramIcon,
+  TwitterIcon,
+  YouTubeIcon,
+} from "./icons";
 
 const socials = [
   {
-    icon: <GitHubIcon fontSize="large" />,
+    icon: <GitHubIcon />,
+    label: "GitHub",
     link: "http://github.com/team401",
   },
   {
-    icon: <InstagramIcon fontSize="large" />,
+    icon: <InstagramIcon />,
+    label: "Instagram",
     link: "https://instagram.com/team401",
   },
   {
-    icon: <FacebookIcon fontSize="large" />,
+    icon: <FacebookIcon />,
+    label: "Facebook",
     link: "https://www.facebook.com/copperheadrobotics/",
   },
   {
-    icon: <TwitterIcon fontSize="large" />,
+    icon: <TwitterIcon />,
+    label: "Twitter",
     link: "https://twitter.com/frcteam401",
   },
   {
-    icon: <YoutubeIcon fontSize="large" />,
+    icon: <YouTubeIcon />,
+    label: "YouTube",
     link: "https://www.youtube.com/@FRCTeam401CopperheadRobotics",
   },
 ];
 
 function Copyright() {
   return (
-    <Typography
-      variant="subtitle1"
-      align="center"
-      component="p"
-      sx={{
-        color: "text.secondary"
-      }}
-    >
+    <p className="t-subtitle1 copyright">
       {"Copyright © "}
-      <Link color="inherit" href="https://team401.github.io/">
+      <a className="copyright__link" href="https://team401.github.io/">
         FRC Team 401
-      </Link>{" "}
-      {new Date().getFullYear()}
-      {"."}
-    </Typography>
+      </a>{" "}
+      {new Date().getFullYear()}.
+    </p>
   );
 }
 
 export default function Footer() {
   return (
-    <>
-      <Container
-        disableGutters
-        maxWidth={false}
-        sx={{ paddingTop: 3, background: theme.palette.background.default }}
-      >
-        <Box sx={{ p: 1 }} component="footer">
-          <Stack spacing={2} direction="row" sx={{
-            justifyContent: "center"
-          }}>
-            {socials.map((social) => (
-              <Link href={social.link} key={social.link}>
-                {social.icon}
-              </Link>
-            ))}
-          </Stack>
-          <Copyright />
-        </Box>
-      </Container>
-    </>
+    <div className="site-footer">
+      <footer className="site-footer__inner">
+        <div className="socials">
+          {socials.map((social) => (
+            <a
+              href={social.link}
+              key={social.link}
+              className="social-link"
+              aria-label={social.label}
+            >
+              {social.icon}
+            </a>
+          ))}
+        </div>
+        <Copyright />
+      </footer>
+    </div>
   );
 }
 

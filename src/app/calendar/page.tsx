@@ -7,16 +7,7 @@ import interactionPlugin from "@fullcalendar/react/interaction";
 import googleCalendarPlugin from "@fullcalendar/google-calendar";
 import classicThemePlugin from "@fullcalendar/react/themes/classic";
 import type { EventApi, EventClickInfo } from "@fullcalendar/react";
-import {
-  Box,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogContentText,
-  Button,
-  DialogActions,
-} from "@mui/material";
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import "@fullcalendar/react/skeleton.css";
 import "@fullcalendar/react/themes/classic/theme.css";
 import "@fullcalendar/react/themes/classic/palette.css";
@@ -41,6 +32,21 @@ export default function Calendar() {
     setOpen(false);
     setSelectedEvent(null);
   };
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        handleClose();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   const plugins = useMemo(
     () => [
@@ -68,14 +74,7 @@ export default function Calendar() {
 
   return (
     <Page>
-      <Box
-        className="team-calendar"
-        sx={{
-          backgroundColor: "white",
-          p: 2,
-          m: 0,
-        }}
-      >
+      <div className="team-calendar">
         <FullCalendar
           plugins={plugins}
           height={"calc(95vh - 103px - 64px)"}
@@ -91,42 +90,54 @@ export default function Calendar() {
           eventColor="#861f41"
           eventDisplay="block"
         />
-      </Box>
-      <Dialog onClose={handleClose} open={open}>
-        <DialogTitle>{selectedEvent?.title}</DialogTitle>
-        <DialogContent>
-          <DialogContentText>
-            {selectedEvent?.start
-              ? new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(
-                  selectedEvent.start
-                )
-              : null}
-          </DialogContentText>
-          <DialogContentText>
-            {selectedEvent?.start
-              ? new Intl.DateTimeFormat(undefined, {
-                  timeStyle: "short",
-                }).format(selectedEvent.start)
-              : null}
-            {selectedEvent?.end ? " - " : null}
-            {selectedEvent?.end
-              ? new Intl.DateTimeFormat(undefined, {
-                  timeStyle: "short",
-                }).format(selectedEvent.end)
-              : null}
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions sx={{ justifyContent: "center" }}>
-          <Button
-            component="a"
-            variant="contained"
-            href={selectedEvent?.url}
-            target="_blank"
+      </div>
+      {open ? (
+        <div className="modal-backdrop" onClick={handleClose}>
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="calendar-event-title"
+            onClick={(event) => event.stopPropagation()}
           >
-            Event Link
-          </Button>
-        </DialogActions>
-      </Dialog>
+            <h2 className="modal__title" id="calendar-event-title">
+              {selectedEvent?.title}
+            </h2>
+            <div className="modal__content">
+              <p className="modal__text">
+                {selectedEvent?.start
+                  ? new Intl.DateTimeFormat(undefined, {
+                      dateStyle: "long",
+                    }).format(selectedEvent.start)
+                  : null}
+              </p>
+              <p className="modal__text">
+                {selectedEvent?.start
+                  ? new Intl.DateTimeFormat(undefined, {
+                      timeStyle: "short",
+                    }).format(selectedEvent.start)
+                  : null}
+                {selectedEvent?.end ? " - " : null}
+                {selectedEvent?.end
+                  ? new Intl.DateTimeFormat(undefined, {
+                      timeStyle: "short",
+                    }).format(selectedEvent.end)
+                  : null}
+              </p>
+            </div>
+            <div className="modal__actions">
+              <a
+                className="modal__button"
+                href={selectedEvent?.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Event Link
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </Page>
   );
 }

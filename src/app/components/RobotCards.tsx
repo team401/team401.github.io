@@ -1,9 +1,5 @@
 "use client";
 
-import { Box, Grid, Link, List, ListItem, Stack, Typography } from "@mui/material";
-import Card from "@mui/material/Card";
-import CardActions from "@mui/material/CardActions";
-import CardContent from "@mui/material/CardContent";
 import type { PropsWithChildren, ReactNode } from "react";
 import Zoom from "react-medium-image-zoom";
 
@@ -11,16 +7,7 @@ import RespImage, { transformedImage } from "./RespImage";
 import StyledButton from "./StyledButton";
 
 export function RobotGrid(props: PropsWithChildren<unknown>) {
-  return (
-    <Grid
-      container
-      rowSpacing={{ xs: 0, md: 5 }}
-      columnSpacing={{ xs: 0, md: 2 }}
-      sx={{ pt: 0, mt: 0 }}
-    >
-      {props.children}
-    </Grid>
-  );
+  return <div className="grid g-robots">{props.children}</div>;
 }
 
 export function Robot({
@@ -46,105 +33,48 @@ export function Robot({
   year: number;
 }>) {
   return (
-    <Grid
-      container
-      columnSpacing={{ xs: 0, md: 3 }}
-      size={12}
-      sx={{ pt: 5, width: "100%", alignItems: "flex-start" }}
-    >
-      <Grid
-        sx={{
-          marginBottom: { xs: 1, md: 0 },
-          textAlign: "center"
-        }}
-        size={{
-          xs: 12,
-          md: img ? 6 : 0
-        }}>
-        <Box
-          sx={{
-            lineHeight: 0,
-            "& [data-rmiz]": { display: "block" },
-            "& [data-rmiz-content]": { display: "block" },
-          }}
-        >
+    <div className="grid g-robot robot">
+      <div
+        className={
+          "robot__media" + (img ? " half" : "")
+        }
+      >
+        <div className="robot__zoom">
           <Zoom zoomImg={{ src: transformedImage(full, 2400) }}>
             <RespImage src={img} loading={loading} />
           </Zoom>
-        </Box>
-      </Grid>
-      <Grid
-        sx={{
-          marginBottom: { xs: 5, md: 0 }
-        }}
-        size={{
-          xs: 12,
-          md: img ? 6 : 12
-        }}>
-        <Card
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            width: "100%",
-            mx: 1,
-            px: 1,
-            pb: 1,
-          }}
-        >
-          <CardContent>
-            <Typography
-              variant="h4"
-              align="left"
-              component="h1"
-              sx={{
-                color: "text.secondary"
-              }}
-            >
+        </div>
+      </div>
+      <div className={"robot__body" + (img ? " half" : "")}>
+        <div className="card robot-card">
+          <div className="robot-card__content">
+            <h1 className="t-h4">
               {year} - {name}
-            </Typography>
-            {record && (
-              <Typography
-                variant="h5"
-                align="left"
-                component="h1"
-                sx={{
-                  color: "text.secondary",
-                  padding: 0
-                }}>
-                Record: {record}
-              </Typography>
-            )}
+            </h1>
+            {record ? <h1 className="t-h5">Record: {record}</h1> : null}
             {children}
-          </CardContent>
-          <CardActions>
-            <Stack
-              direction="row"
-              spacing={1}
-              sx={{
-                justifyContent: "center",
-                textAlign: "center",
-                width: "100%"
-              }}>
-              {cadLink && (
+          </div>
+          <div className="robot-card__actions">
+            <div className="robot-card__buttons">
+              {cadLink ? (
                 <StyledButton link={cadLink} title="CAD Model" small />
-              )}
-              {techBinder && (
+              ) : null}
+              {techBinder ? (
                 <StyledButton link={techBinder} title="Tech Binder" small />
-              )}
-              {codeLink && (
+              ) : null}
+              {codeLink ? (
                 <StyledButton link={codeLink} title="Robot Code" small />
-              )}
-            </Stack>
-          </CardActions>
-        </Card>
-      </Grid>
-    </Grid>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
 export function RobotEvents(props: PropsWithChildren<unknown>) {
-  return <List sx={{ listStyleType: "disc", p: 0 }}>{props.children}</List>;
+  return <ul className="robot-events">{props.children}</ul>;
 }
 
 export function RobotEvent({
@@ -157,50 +87,26 @@ export function RobotEvent({
   name: ReactNode;
 }) {
   return (
-    <ListItem sx={{ display: "list-item", ml: 3, p: 0, mb: 0 }}>
-      <Typography
-        variant="h6"
-        align="left"
-        component="h1"
-        sx={{
-          color: "text.secondary"
-        }}
-      >
-        <Link
+    <li className="robot-event">
+      <h1 className="t-h6 robot-event__name">
+        <a
           href={`https://www.thebluealliance.com/event/${code}`}
           target="_blank"
+          rel="noreferrer"
         >
           {name}
-        </Link>
-      </Typography>
-      <Typography
-        variant="body1"
-        align="left"
-        component="h1"
-        sx={{
-          color: "text.secondary"
-        }}
-      >
-        {awards}
-      </Typography>
-    </ListItem>
+        </a>
+      </h1>
+      <p className="t-body1 robot-event__awards">{awards}</p>
+    </li>
   );
 }
 
 export function RobotNotes(props: PropsWithChildren<unknown>) {
   return (
-    <Typography
-      variant="body1"
-      align="left"
-      component="div"
-      sx={{
-        color: "text.secondary",
-        paddingTop: 1,
-        "& p": { m: 0, font: "inherit" },
-        "& p + p": { mt: 2 }
-      }}>
+    <div className="t-body1 rich robot-notes">
       <b>Notes: </b>
       {props.children}
-    </Typography>
+    </div>
   );
 }
