@@ -42,6 +42,7 @@ next-env.d.ts
 /dist/
 .vinext/
 .cloudflare/
+/public/_optimized/
 
 # local agent skills
 /.agents/

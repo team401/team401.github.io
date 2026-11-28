@@ -7,15 +7,6 @@ import interactionPlugin from "@fullcalendar/react/interaction";
 import googleCalendarPlugin from "@fullcalendar/google-calendar";
 import classicThemePlugin from "@fullcalendar/react/themes/classic";
 import type { EventApi, EventClickInfo } from "@fullcalendar/react";
-import {
-  Box,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogContentText,
-  Button,
-  DialogActions,
-} from "@mui/material";
 import React, { useMemo } from "react";
 import "@fullcalendar/react/skeleton.css";
 import "@fullcalendar/react/themes/classic/theme.css";
@@ -68,12 +59,12 @@ export default function Calendar() {
 
   return (
     <Page>
-      <Box
+      <div
         className="team-calendar"
-        sx={{
+        style={{
           backgroundColor: "white",
-          p: 2,
-          m: 0,
+          padding: 8,
+          margin: 0,
         }}
       >
         <FullCalendar
@@ -91,42 +82,75 @@ export default function Calendar() {
           eventColor="#861f41"
           eventDisplay="block"
         />
-      </Box>
-      <Dialog onClose={handleClose} open={open}>
-        <DialogTitle>{selectedEvent?.title}</DialogTitle>
-        <DialogContent>
-          <DialogContentText>
-            {selectedEvent?.start
-              ? new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(
-                  selectedEvent.start
-                )
-              : null}
-          </DialogContentText>
-          <DialogContentText>
-            {selectedEvent?.start
-              ? new Intl.DateTimeFormat(undefined, {
-                  timeStyle: "short",
-                }).format(selectedEvent.start)
-              : null}
-            {selectedEvent?.end ? " - " : null}
-            {selectedEvent?.end
-              ? new Intl.DateTimeFormat(undefined, {
-                  timeStyle: "short",
-                }).format(selectedEvent.end)
-              : null}
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions sx={{ justifyContent: "center" }}>
-          <Button
-            component="a"
-            variant="contained"
-            href={selectedEvent?.url}
-            target="_blank"
+      </div>
+      {open && selectedEvent && (
+        <div
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: "rgba(0,0,0,0.5)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 2000,
+          }}
+          onClick={handleClose}
+        >
+          <div
+            style={{
+              backgroundColor: "white",
+              padding: 24,
+              borderRadius: 8,
+              maxWidth: 400,
+              width: "100%",
+              margin: 16,
+            }}
+            onClick={(e) => e.stopPropagation()}
           >
-            Event Link
-          </Button>
-        </DialogActions>
-      </Dialog>
+            <h2 style={{ margin: 0, paddingBottom: 16 }}>{selectedEvent.title}</h2>
+            <p style={{ margin: 0, color: "var(--color-text-secondary)" }}>
+              {selectedEvent.start
+                ? new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(
+                    selectedEvent.start
+                  )
+                : null}
+            </p>
+            <p style={{ margin: 0, color: "var(--color-text-secondary)" }}>
+              {selectedEvent.start
+                ? new Intl.DateTimeFormat(undefined, { timeStyle: "short" }).format(
+                    selectedEvent.start
+                  )
+                : null}
+              {selectedEvent.end ? " - " : null}
+              {selectedEvent.end
+                ? new Intl.DateTimeFormat(undefined, { timeStyle: "short" }).format(
+                    selectedEvent.end
+                  )
+                : null}
+            </p>
+            <div style={{ textAlign: "center", marginTop: 16 }}>
+              <a
+                href={selectedEvent.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  backgroundColor: "var(--color-primary)",
+                  color: "white",
+                  padding: "8px 16px",
+                  borderRadius: 4,
+                  textDecoration: "none",
+                  fontWeight: 700,
+                }}
+              >
+                Event Link
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </Page>
   );
 }

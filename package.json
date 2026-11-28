@@ -7,8 +7,9 @@
     "node": ">=26.12.0"
   },
   "scripts": {
-    "dev": "vite dev",
-    "build": "vite build",
+    "dev": "npm run images:build && vite dev",
+    "build": "npm run images:build && vite build",
+    "images:build": "node scripts/optimize-images.mjs",
     "build:cloudflare": "npm run build",
     "start": "vite preview",
     "deploy": "vinext-cloudflare deploy",
@@ -16,19 +17,14 @@
     "deploy:cloudflare": "cf deploy --prebuilt --force",
     "preview:cloudflare": "cf previews deploy",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src *.ts *.mjs",
+    "lint": "eslint src scripts *.ts *.mjs",
     "cf-typegen": "cf workers types"
   },
   "dependencies": {
-    "@emotion/cache": "^11.14.0",
-    "@emotion/react": "^11.11.1",
-    "@emotion/styled": "^11.11.0",
     "@fullcalendar/google-calendar": "^7.1.5",
     "@fullcalendar/react": "^7.1.5",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
-    "@mui/icons-material": "^9.6.0",
-    "@mui/material": "^9.6.0",
     "@next/mdx": "^16.4.6",
     "@vinext/cloudflare": "^1.5.0",
     "next": "16.4.6",
@@ -50,6 +46,7 @@
     "cf": "^1.0.0-rc.6",
     "eslint": "^10.16.0",
     "eslint-config-next": "16.4.6",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "vite": "^8.3.0"
   },
