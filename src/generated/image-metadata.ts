@@ -57,6 +57,15 @@ const imageMetadata = {
       800
     ]
   },
+  "/img/involved/controls.jpg": {
+    "width": 600,
+    "height": 461,
+    "widths": [
+      320,
+      480,
+      600
+    ]
+  },
   "/img/first/frc.jpg": {
     "width": 800,
     "height": 450,
@@ -66,15 +75,6 @@ const imageMetadata = {
       640,
       768,
       800
-    ]
-  },
-  "/img/involved/controls.jpg": {
-    "width": 600,
-    "height": 461,
-    "widths": [
-      320,
-      480,
-      600
     ]
   },
   "/img/first/ftc.jpg": {
@@ -106,6 +106,16 @@ const imageMetadata = {
       600
     ]
   },
+  "/img/logo_white.png": {
+    "width": 686,
+    "height": 293,
+    "widths": [
+      320,
+      480,
+      640,
+      686
+    ]
+  },
   "/img/involved/fabrication.jpg": {
     "width": 600,
     "height": 410,
@@ -122,16 +132,6 @@ const imageMetadata = {
       320,
       480,
       600
-    ]
-  },
-  "/img/logo_white.png": {
-    "width": 686,
-    "height": 293,
-    "widths": [
-      320,
-      480,
-      640,
-      686
     ]
   },
   "/img/projects/2023BBot.png": {
@@ -156,9 +156,9 @@ const imageMetadata = {
       800
     ]
   },
-  "/img/projects/combined.png": {
+  "/img/projects/DriverStation.png": {
     "width": 800,
-    "height": 704,
+    "height": 447,
     "widths": [
       320,
       480,
@@ -167,9 +167,9 @@ const imageMetadata = {
       800
     ]
   },
-  "/img/projects/DriverStation.png": {
+  "/img/projects/combined.png": {
     "width": 800,
-    "height": 447,
+    "height": 704,
     "widths": [
       320,
       480,
@@ -321,17 +321,6 @@ const imageMetadata = {
       800
     ]
   },
-  "/img/resources/taxFilings.png": {
-    "width": 800,
-    "height": 518,
-    "widths": [
-      320,
-      480,
-      640,
-      768,
-      800
-    ]
-  },
   "/img/resources/vouchers.png": {
     "width": 800,
     "height": 617,
@@ -343,9 +332,9 @@ const imageMetadata = {
       800
     ]
   },
-  "/img/resources/wire.png": {
+  "/img/resources/taxFilings.png": {
     "width": 800,
-    "height": 504,
+    "height": 518,
     "widths": [
       320,
       480,
@@ -365,16 +354,15 @@ const imageMetadata = {
       800
     ]
   },
-  "/img/robots/big/big2015.png": {
-    "width": 1029,
-    "height": 1591,
+  "/img/resources/wire.png": {
+    "width": 800,
+    "height": 504,
     "widths": [
       320,
       480,
       640,
       768,
-      960,
-      1029
+      800
     ]
   },
   "/img/robots/big/big2016.png": {
@@ -387,6 +375,18 @@ const imageMetadata = {
       768,
       960,
       1063
+    ]
+  },
+  "/img/robots/big/big2015.png": {
+    "width": 1029,
+    "height": 1591,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1029
     ]
   },
   "/img/robots/big/big2017.png": {
@@ -424,6 +424,19 @@ const imageMetadata = {
       1617
     ]
   },
+  "/img/robots/big/big2021.png": {
+    "width": 1599,
+    "height": 1494,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1599
+    ]
+  },
   "/img/robots/big/big2020.png": {
     "width": 2486,
     "height": 2803,
@@ -436,19 +449,6 @@ const imageMetadata = {
       1200,
       1600,
       2048
-    ]
-  },
-  "/img/robots/big/big2021.png": {
-    "width": 1599,
-    "height": 1494,
-    "widths": [
-      320,
-      480,
-      640,
-      768,
-      960,
-      1200,
-      1599
     ]
   },
   "/img/robots/big/big2022.png": {
@@ -465,19 +465,6 @@ const imageMetadata = {
       1854
     ]
   },
-  "/img/robots/big/big2023.png": {
-    "width": 1332,
-    "height": 1092,
-    "widths": [
-      320,
-      480,
-      640,
-      768,
-      960,
-      1200,
-      1332
-    ]
-  },
   "/img/robots/big/big2024.png": {
     "width": 1520,
     "height": 1157,
@@ -489,6 +476,19 @@ const imageMetadata = {
       960,
       1200,
       1520
+    ]
+  },
+  "/img/robots/big/big2023.png": {
+    "width": 1332,
+    "height": 1092,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1332
     ]
   },
   "/img/robots/big/big2025.png": {
@@ -526,18 +526,18 @@ const imageMetadata = {
       600
     ]
   },
-  "/img/robots/small2017.png": {
+  "/img/robots/small2016.png": {
     "width": 600,
-    "height": 559,
+    "height": 759,
     "widths": [
       320,
       480,
       600
     ]
   },
-  "/img/robots/small2016.png": {
+  "/img/robots/small2017.png": {
     "width": 600,
-    "height": 759,
+    "height": 559,
     "widths": [
       320,
       480,
@@ -562,27 +562,18 @@ const imageMetadata = {
       600
     ]
   },
-  "/img/robots/small2021.png": {
-    "width": 600,
-    "height": 561,
-    "widths": [
-      320,
-      480,
-      600
-    ]
-  },
-  "/img/robots/small2023.png": {
-    "width": 600,
-    "height": 492,
-    "widths": [
-      320,
-      480,
-      600
-    ]
-  },
   "/img/robots/small2020.png": {
     "width": 600,
     "height": 677,
+    "widths": [
+      320,
+      480,
+      600
+    ]
+  },
+  "/img/robots/small2021.png": {
+    "width": 600,
+    "height": 561,
     "widths": [
       320,
       480,
@@ -598,12 +589,13 @@ const imageMetadata = {
       600
     ]
   },
-  "/img/sponsors/aci.png": {
-    "width": 351,
-    "height": 213,
+  "/img/robots/small2023.png": {
+    "width": 600,
+    "height": 492,
     "widths": [
       320,
-      351
+      480,
+      600
     ]
   },
   "/img/robots/small2024.png": {
@@ -624,6 +616,14 @@ const imageMetadata = {
       512
     ]
   },
+  "/img/sponsors/aci.png": {
+    "width": 351,
+    "height": 213,
+    "widths": [
+      320,
+      351
+    ]
+  },
   "/img/robots/small2026.png": {
     "width": 600,
     "height": 417,
@@ -642,15 +642,6 @@ const imageMetadata = {
       600
     ]
   },
-  "/img/sponsors/BlacksburgEye.png": {
-    "width": 601,
-    "height": 398,
-    "widths": [
-      320,
-      480,
-      601
-    ]
-  },
   "/img/sponsors/auvsi.png": {
     "width": 600,
     "height": 163,
@@ -667,6 +658,15 @@ const imageMetadata = {
       320,
       480,
       590
+    ]
+  },
+  "/img/sponsors/BlacksburgEye.png": {
+    "width": 601,
+    "height": 398,
+    "widths": [
+      320,
+      480,
+      601
     ]
   },
   "/img/sponsors/corning.png": {
@@ -738,17 +738,6 @@ const imageMetadata = {
       600
     ]
   },
-  "/img/sponsors/molex.png": {
-    "width": 800,
-    "height": 602,
-    "widths": [
-      320,
-      480,
-      640,
-      768,
-      800
-    ]
-  },
   "/img/sponsors/nest.png": {
     "width": 380,
     "height": 116,
@@ -764,6 +753,17 @@ const imageMetadata = {
       320,
       480,
       600
+    ]
+  },
+  "/img/sponsors/molex.png": {
+    "width": 800,
+    "height": 602,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      800
     ]
   },
   "/img/sponsors/online_metals.png": {
@@ -785,18 +785,18 @@ const imageMetadata = {
       600
     ]
   },
-  "/img/sponsors/schoolOfEd.png": {
+  "/img/sponsors/rtx.png": {
     "width": 600,
-    "height": 287,
+    "height": 232,
     "widths": [
       320,
       480,
       600
     ]
   },
-  "/img/sponsors/rtx.png": {
+  "/img/sponsors/schoolOfEd.png": {
     "width": 600,
-    "height": 232,
+    "height": 287,
     "widths": [
       320,
       480,
