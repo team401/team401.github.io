@@ -4,11 +4,9 @@ import HeaderCard from "../components/HeaderCard";
 
 export default function Outreach() {
   return (
-    <>
-      <Page>
-        <HeaderCard title="Outreach">asdf </HeaderCard>
-      </Page>
-    </>
+    <Page>
+      <HeaderCard title="Outreach">asdf </HeaderCard>
+    </Page>
   );
 }
 

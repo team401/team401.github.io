@@ -1,15 +1,10 @@
 import React, { ReactNode } from "react";
 
-import frc from "../img/first/frc.jpg";
-import ftc from "../img/first/ftc.jpg";
-import fll from "../img/first/fll.jpg";
-import { StaticImageData } from "next/image";
-
 type firstEntry = {
   ages: string;
   grades: string;
   link: string;
-  img: StaticImageData;
+  img: string;
   heading: ReactNode;
   para: ReactNode;
   loading?: "eager" | "lazy" | undefined;
@@ -17,7 +12,7 @@ type firstEntry = {
 
 export const firstSections: firstEntry[] = [
   {
-    img: frc,
+    img: "/img/first/frc.jpg",
     loading: "eager",
     ages: "14-18",
     grades: "9-12",
@@ -38,8 +33,8 @@ export const firstSections: firstEntry[] = [
     ),
   },
   {
-    img: ftc,
-    loading: "eager",
+    img: "/img/first/ftc.jpg",
+    loading: "lazy",
     ages: "12-18",
     grades: "7-12",
     link: "https://www.firstinspires.org/robotics/ftc",
@@ -59,7 +54,7 @@ export const firstSections: firstEntry[] = [
     ),
   },
   {
-    img: fll,
+    img: "/img/first/fll.jpg",
     loading: "lazy",
     ages: "4-16",
     grades: "PreK-8",

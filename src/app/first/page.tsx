@@ -1,6 +1,6 @@
 import * as React from "react";
-import Grid from "@mui/material/Grid";
-import { Box, Typography, Card, CardContent, CardActions } from "@mui/material";
+import { PropsWithChildren } from "react";
+import type { ReactNode } from "react";
 
 import { firstSections } from "./FirstData";
 import HeaderCard from "../components/HeaderCard";
@@ -44,102 +44,60 @@ export default function AboutFirst() {
           groups and backgrounds.
         </>
       </HeaderCard>
-      <Grid
-        container
-        rowSpacing={{ xs: 0, md: 5 }}
-        columnSpacing={{ xs: 0, md: 2 }}
-        sx={{ pt: 0, mt: 0 }}
-      >
+      <div className="row-spaced">
         {firstSections.map((section) => (
-          <Grid container key={section.link}>
-            <Grid
-              size={{ xs: 12, md: 6 }}
-              sx={{
-                maxWidth: "100%",
-                marginBottom: { xs: 1, md: 0 }
-              }}>
-              <RespImage src={section.img.src} loading={section.loading} />
-            </Grid>
-            <Grid size={{ xs: 12, md: 6 }} sx={{
-              marginBottom: { xs: 6, md: 0 }
-            }}>
-              <Card
-                sx={{
-                  minHeight: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  mx: 0,
-                  p: 1,
-                }}
-              >
-                <CardContent sx={{ minHeight: "100%" }}>
-                  <Typography
-                    variant="h5"
-                    align="center"
-                    component="h1"
-                    sx={{
-                      color: "text.secondary",
-                      paddingBottom: 0
-                    }}>
+          <div className="two-col-layout" key={section.link}>
+            <div className="two-col-img">
+              <RespImage src={section.img} loading={section.loading} />
+            </div>
+            <div className="two-col-content" style={{ marginBottom: 24 }}>
+              <div className="card" style={{ minHeight: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                <div style={{ minHeight: "100%" }}>
+                  <h3
+                    className="typography-h5"
+                    style={{
+                      color: "var(--color-text-secondary)",
+                      textAlign: "center",
+                      paddingBottom: 0,
+                    }}
+                  >
                     {section.heading}
-                  </Typography>
-                  <Box
-                    sx={{
-                      alignItems: "center",
-                      justifyContent: "center",
-                      paddingBottom: 1,
+                  </h3>
+                  <div
+                    style={{
                       display: "flex",
                       gap: "2rem",
-                    }}>
-                    <Typography
-                      variant="h6"
-                      component="h1"
-                      noWrap
-                      sx={{
-                        color: "text.secondary"
-                      }}
-                    >
-                      Ages: {section.ages}
-                    </Typography>
-                    <Typography
-                      variant="h6"
-                      component="h1"
-                      noWrap
-                      sx={{
-                        color: "text.secondary"
-                      }}
-                    >
-                      Grades: {section.grades}
-                    </Typography>
-                  </Box>
-                  <Typography
-                    variant="body1"
-                    align="left"
-                    component="p"
-                    sx={{
-                      color: "text.secondary",
-                      fontSize: "large"
-                    }}>
-                    {section.para}
-                  </Typography>
-                </CardContent>
-                <CardActions sx={{ p: 0 }}>
-                  <Box
-                    sx={{
                       justifyContent: "center",
-                      textAlign: "center",
-                      minWidth: "100%",
-                      p: 0
-                    }}>
-                    <StyledButton link={section.link} title="Find out more" />
-                  </Box>
-                </CardActions>
-              </Card>
-            </Grid>
-          </Grid>
+                      alignItems: "center",
+                      paddingBottom: 4,
+                    }}
+                  >
+                    <span style={{ color: "var(--color-text-secondary)" }}>
+                      Ages: {section.ages}
+                    </span>
+                    <span style={{ color: "var(--color-text-secondary)" }}>
+                      Grades: {section.grades}
+                    </span>
+                  </div>
+                  <p
+                    style={{
+                      color: "var(--color-text-secondary)",
+                      fontSize: "large",
+                      lineHeight: 1.5,
+                      margin: 0,
+                    }}
+                  >
+                    {section.para}
+                  </p>
+                </div>
+                <div style={{ justifyContent: "center", textAlign: "center", padding: 0 }}>
+                  <StyledButton link={section.link} title="Find out more" />
+                </div>
+              </div>
+            </div>
+          </div>
         ))}
-      </Grid>
+      </div>
     </Page>
   );
 }
