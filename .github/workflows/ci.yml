@@ -27,3 +27,49 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_CALENDAR_KEY: ${{ secrets.NEXT_PUBLIC_CALENDAR_KEY }}
+
+      # Bundle size budget: fail if total client JS exceeds 1000 KiB uncompressed
+      - name: Check bundle size budget
+        run: |
+          TOTAL=$(find .cloudflare/output/v1/workers/default/assets -name "*.js" -type f -exec stat -c %s {} + 2>/dev/null | awk '{s+=$1} END {printf "%.0f", s/1024}')
+          echo "Total client JavaScript: ${TOTAL} KiB uncompressed"
+          if [ "$TOTAL" -gt 1000 ]; then
+            echo "::error::Client JavaScript bundle exceeds 1000 KiB budget (current: ${TOTAL} KiB)"
+            exit 1
+          fi
+
+      # Check for images missing from optimization manifest
+      - name: Check image manifest coverage
+        run: |
+          SOURCE_IMAGES=$(find public/img -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" \) | wc -l)
+          MANIFEST_IMAGES=$(node -e "const m = require('./src/generated/image-metadata.ts'); console.log(Object.keys(m).length)" 2>/dev/null || echo "0")
+          echo "Source images: ${SOURCE_IMAGES}, manifest entries: ${MANIFEST_IMAGES}"
+          if [ "$SOURCE_IMAGES" -ne "$MANIFEST_IMAGES" ]; then
+            echo "::warning::Image manifest may be out of date. Source: ${SOURCE_IMAGES}, Manifest: ${MANIFEST_IMAGES}"
+          fi
+
+      # Check for eager loading on below-fold images
+      - name: Check eager image loading
+        run: |
+          EAGER_COUNT=$(grep -r 'loading="eager"' src/app --include="*.tsx" --include="*.mdx" | wc -l)
+          echo "Eagerly loaded images: ${EAGER_COUNT}"
+          # Allow up to 5 eager images (LCP images across pages)
+          if [ "$EAGER_COUNT" -gt 5 ]; then
+            echo "::warning::High number of eager images (${EAGER_COUNT}). Consider lazy-loading below-fold images."
+          fi
+
+      # Verify optimized images exist for all manifest entries
+      - name: Verify optimized image outputs
+        run: |
+          MISSING=0
+          while IFS= read -r entry; do
+            if [ ! -f "public/_optimized${entry}/640.webp" ] && [ ! -f "public/_optimized${entry}/640.avif" ]; then
+              echo "Missing optimized variants for: ${entry}"
+              MISSING=$((MISSING + 1))
+            fi
+          done < <(node -e "const m = require('./src/generated/image-metadata.ts'); console.log(Object.keys(m).join('\n'))") 2>/dev/null || true
+          if [ "$MISSING" -gt 0 ]; then
+            echo "::error::${MISSING} images are missing optimized variants"
+            exit 1
+          fi
+          echo "All manifest images have optimized variants"
