@@ -1,11 +1,13 @@
-import { Grid, Link, List, ListItem, Stack, Typography } from "@mui/material";
+"use client";
+
+import { Box, Grid, Link, List, ListItem, Stack, Typography } from "@mui/material";
 import Card from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import type { PropsWithChildren, ReactNode } from "react";
 import Zoom from "react-medium-image-zoom";
 
-import RespImage from "./RespImage";
+import RespImage, { transformedImage } from "./RespImage";
 import StyledButton from "./StyledButton";
 
 export function RobotGrid(props: PropsWithChildren<unknown>) {
@@ -44,7 +46,12 @@ export function Robot({
   year: number;
 }>) {
   return (
-    <Grid container columnSpacing={{ xs: 0, md: 3 }} sx={{ pt: 5 }}>
+    <Grid
+      container
+      columnSpacing={{ xs: 0, md: 3 }}
+      size={12}
+      sx={{ pt: 5, width: "100%", alignItems: "flex-start" }}
+    >
       <Grid
         sx={{
           marginBottom: { xs: 1, md: 0 },
@@ -54,9 +61,17 @@ export function Robot({
           xs: 12,
           md: img ? 6 : 0
         }}>
-        <Zoom zoomImg={{ src: full }}>
-          <RespImage src={img} loading={loading} />
-        </Zoom>
+        <Box
+          sx={{
+            lineHeight: 0,
+            "& [data-rmiz]": { display: "block" },
+            "& [data-rmiz-content]": { display: "block" },
+          }}
+        >
+          <Zoom zoomImg={{ src: transformedImage(full, 2400) }}>
+            <RespImage src={img} loading={loading} />
+          </Zoom>
+        </Box>
       </Grid>
       <Grid
         sx={{
@@ -68,16 +83,16 @@ export function Robot({
         }}>
         <Card
           sx={{
-            minHeight: "100%",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
+            width: "100%",
             mx: 1,
             px: 1,
             pb: 1,
           }}
         >
-          <CardContent sx={{ minHeight: "100%" }}>
+          <CardContent>
             <Typography
               variant="h4"
               align="left"

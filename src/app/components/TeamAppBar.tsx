@@ -54,7 +54,13 @@ export default function TeamAppBar() {
     };
 
   const logoImage = (
-    <RespImage src={logo.src} height="30px" width="70px" priority={true} />
+    <RespImage
+      src={logo.src}
+      height="30px"
+      width="70px"
+      sizes="70px"
+      priority={true}
+    />
   );
 
   return (

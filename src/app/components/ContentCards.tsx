@@ -106,43 +106,38 @@ export function Resource({
 }>) {
   return (
     <Grid
-      container
       size={{
         md: 6,
         xs: 12
-      }}>
-      <Grid
-        container
-        sx={{
-          justifyItems: "start",
-          justifyContent: "start",
-          flexDirection: "column",
-          m: 1,
-          px: 1,
-          pb: { xs: 8, sm: 42, md: 10, lg: 1 }
-        }}>
-        <Link href={link} target="_blank">
-          <Typography variant="h5" align="left" component="h1">
-            {title}
-          </Typography>
-        </Link>
-        <Typography
-          variant="h6"
-          align="left"
-          component="div"
-          sx={{
-            color: "text.secondary",
-            "& p": { m: 0, font: "inherit" },
-            "& p + p": { mt: 2 }
-          }}>
-          {children}
+      }}
+      sx={{ minWidth: 0, p: 2 }}
+    >
+      <Link href={link} target="_blank" sx={{ display: "block" }}>
+        <Typography variant="h5" align="left" component="h1">
+          {title}
         </Typography>
-        {img && (
-          <Link href={link} target="_blank">
-            <RespImage src={img} loading={loading} sizes="60vh" />
-          </Link>
-        )}
-      </Grid>
+      </Link>
+      <Typography
+        variant="h6"
+        align="left"
+        component="div"
+        sx={{
+          color: "text.secondary",
+          overflowWrap: "anywhere",
+          "& p": { m: 0, font: "inherit" },
+          "& p + p": { mt: 2 }
+        }}>
+        {children}
+      </Typography>
+      {img && (
+        <Link
+          href={link}
+          target="_blank"
+          sx={{ display: "block", width: "100%", mt: 1 }}
+        >
+          <RespImage src={img} loading={loading} sizes="(max-width: 900px) 100vw, 50vw" />
+        </Link>
+      )}
     </Grid>
   );
 }
