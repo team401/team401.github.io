@@ -14,7 +14,7 @@
     "deploy": "vinext-cloudflare deploy",
     "deploy:preview": "vinext-cloudflare previews deploy",
     "deploy:cloudflare": "cf deploy --prebuilt --force",
-    "preview:cloudflare": "cf previews deploy --prebuilt",
+    "preview:cloudflare": "cf previews deploy",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src *.ts *.mjs",
     "cf-typegen": "cf workers types"
