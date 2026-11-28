@@ -61,15 +61,18 @@ jobs:
       # Verify optimized images exist for all manifest entries
       - name: Verify optimized image outputs
         run: |
-          MISSING=0
           node -e '
             const m = require("./src/generated/image-metadata.ts").default;
             const entries = Object.keys(m);
+            const fs = require("fs");
             let missing = 0;
             for (const entry of entries) {
-              const webp = `public/_optimized${entry}/640.webp`;
-              const avif = `public/_optimized${entry}/640.avif`;
-              if (!require("fs").existsSync(webp) && !require("fs").existsSync(avif)) {
+              const widths = m[entry].widths;
+              const hasAny = widths.some(w =>
+                fs.existsSync(`public/_optimized${entry}/${w}.webp`) ||
+                fs.existsSync(`public/_optimized${entry}/${w}.avif`)
+              );
+              if (!hasAny) {
                 console.log("Missing optimized variants for: " + entry);
                 missing++;
               }
