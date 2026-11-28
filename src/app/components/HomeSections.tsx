@@ -10,7 +10,10 @@ export function HomePage(props: PropsWithChildren<unknown>) {
       <RespImage
         src="/img/about/2026teamPhoto.jpg"
         sizes="100vw"
-        loading="eager"
+        priority
+        intrinsicWidth={5866}
+        intrinsicHeight={3300}
+        quality={80}
       />
       <Container maxWidth="lg" sx={{ pt: 0 }}>
         <Box

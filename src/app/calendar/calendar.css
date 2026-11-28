@@ -1,112 +1,16 @@
-.fc {
-  --bs-primary: #861f41;
-  --bs-primary-rgb: 134, 31, 65;
-  --bs-link-color: #861f41;
-  --bs-link-hover-color: #6b1934;
-  --fc-button-bg-color: #861f41;
-  --fc-button-border-color: #861f41;
-  --fc-button-hover-bg-color: #6b1934;
-  --fc-button-hover-border-color: #6b1934;
-  --fc-button-active-bg-color: #5d162e;
-  --fc-button-active-border-color: #5d162e;
-}
-
-.fc-theme-bootstrap5 {
-  --bs-primary: #861f41;
-  --bs-primary-rgb: 134, 31, 65;
-  --bs-link-color: #861f41;
-  --bs-link-hover-color: #6b1934;
-}
-
-.fc .fc-button-primary:focus,
-.fc .fc-button-primary:not(:disabled):active:focus,
-.fc .fc-button-primary:not(:disabled).fc-button-active:focus {
-  box-shadow: 0 0 0 0.2rem rgb(134 31 65 / 35%);
-}
-
-.fc .fc-button-primary:disabled {
-  background-color: #861f41;
-  border-color: #861f41;
-  opacity: 0.55;
-}
-
-.fc .btn-primary {
-  --bs-btn-color: #fff;
-  --bs-btn-bg: #861f41;
-  --bs-btn-border-color: #861f41;
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #6b1934;
-  --bs-btn-hover-border-color: #6b1934;
-  --bs-btn-focus-shadow-rgb: 134, 31, 65;
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #5d162e;
-  --bs-btn-active-border-color: #5d162e;
-  --bs-btn-disabled-color: #fff;
-  --bs-btn-disabled-bg: #861f41;
-  --bs-btn-disabled-border-color: #861f41;
-}
-
-.fc-theme-bootstrap5 .btn-primary {
-  --bs-btn-color: #fff;
-  --bs-btn-bg: #861f41;
-  --bs-btn-border-color: #861f41;
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #6b1934;
-  --bs-btn-hover-border-color: #6b1934;
-  --bs-btn-focus-shadow-rgb: 134, 31, 65;
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #5d162e;
-  --bs-btn-active-border-color: #5d162e;
-  --bs-btn-disabled-color: #fff;
-  --bs-btn-disabled-bg: #861f41;
-  --bs-btn-disabled-border-color: #861f41;
-}
-
-.fc-theme-bootstrap5 .btn-primary,
-.fc-theme-bootstrap5 .btn-primary:disabled {
-  color: #fff !important;
-  background-color: #861f41 !important;
-  border-color: #861f41 !important;
-}
-
-.fc-theme-bootstrap5 .btn-primary:hover:not(:disabled) {
-  background-color: #6b1934 !important;
-  border-color: #6b1934 !important;
-}
-
-.fc-theme-bootstrap5 .btn-primary.active,
-.fc-theme-bootstrap5 .btn-primary:active:not(:disabled) {
-  background-color: #5d162e !important;
-  border-color: #5d162e !important;
-}
-
-.fc-theme-bootstrap5 .btn-primary:focus-visible {
-  box-shadow: 0 0 0 0.2rem rgb(134 31 65 / 35%) !important;
-}
-
-.fc .fc-header-toolbar button {
-  color: #fff !important;
-  background-color: #861f41 !important;
-  border-color: #861f41 !important;
-}
-
-.fc .fc-header-toolbar button:hover:not(:disabled) {
-  background-color: #6b1934 !important;
-  border-color: #6b1934 !important;
-}
-
-.fc .fc-header-toolbar button:active:not(:disabled),
-.fc .fc-header-toolbar button[aria-pressed="true"] {
-  background-color: #5d162e !important;
-  border-color: #5d162e !important;
-}
-
-.fc .fc-header-toolbar button:focus-visible {
-  box-shadow: 0 0 0 0.2rem rgb(134 31 65 / 35%) !important;
+.team-calendar {
+  --fc-classic-button: #861f41;
+  --fc-classic-button-border: #861f41;
+  --fc-classic-button-strong: #5d162e;
+  --fc-classic-button-strong-border: #5d162e;
+  --fc-classic-button-outline: rgb(134 31 65 / 35%);
+  --fc-classic-button-foreground: #fff;
+  --fc-classic-primary: #861f41;
+  --fc-classic-primary-foreground: #fff;
 }
 
 @media (max-width: 767px) {
-  .fc-header-toolbar {
+  .team-calendar [role="toolbar"] {
     flex-direction: column;
   }
 }
