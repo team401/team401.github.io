@@ -4,6 +4,7 @@ export default defineConfig({
   accountId: "ac881ac39e2d61290a9eab1414ec3131",
   worker: defineWorker({
     name: "team401-website",
+    domains: ["team401.org"],
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-11-28",
     compatibilityFlags: ["nodejs_compat"],
