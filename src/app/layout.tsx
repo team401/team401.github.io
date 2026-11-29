@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import * as React from "react";
 import { Suspense } from "react";
 import "react-medium-image-zoom/dist/styles.css";
-import "./ui.css";
+import uiCss from "./ui.css?inline";
 
 import AppBarMemo from "./components/TeamAppBar";
 import ScrollToTop from "./components/ScrollToTop";
@@ -20,6 +20,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: uiCss }} />
+      </head>
       <body>
         <AppBarMemo />
         <ScrollToTop />

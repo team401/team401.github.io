@@ -104,6 +104,7 @@ export default function TeamAppBar() {
               <div key={page.path}>
                 <Link
                   href={page.path}
+                  prefetch={page.path === "/calendar/" ? false : undefined}
                   style={{ textDecoration: "none" }}
                   aria-current={page.path === pathname ? "page" : undefined}
                 >
@@ -139,6 +140,7 @@ export default function TeamAppBar() {
                 <React.Fragment key={page.path}>
                   <Link
                     href={page.path}
+                    prefetch={page.path === "/calendar/" ? false : undefined}
                     className={
                       "drawer__item" +
                       (page.path === pathname ? " drawer__item--active" : "")
