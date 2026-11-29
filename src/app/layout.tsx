@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import * as React from "react";
-import { Suspense } from "react";
 import "react-medium-image-zoom/dist/styles.css";
 import uiCss from "./ui.css?inline";
 
@@ -27,9 +26,7 @@ export default function RootLayout({
         <AppBarMemo />
         <ScrollToTop />
         <div className="toolbar-spacer" aria-hidden="true" />
-        <Suspense fallback={<div style={{ height: "100vh" }}></div>}>
-          {children}
-        </Suspense>
+        {children}
         <FooterMemo />
       </body>
     </html>
