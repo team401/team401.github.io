@@ -1,4 +1,3 @@
-import { Card, Grid, Link, Typography } from "@mui/material";
 import type { PropsWithChildren, ReactNode } from "react";
 
 import RespImage from "./RespImage";
@@ -8,36 +7,16 @@ export function ContentCard({
   title,
 }: PropsWithChildren<{ title: ReactNode }>) {
   return (
-    <Card sx={{ mb: 3, p: 2, mx: 0 }}>
-      <Typography
-        variant="h4"
-        align="left"
-        component="h1"
-        sx={{
-          color: "text.secondary",
-          textAlign: "center",
-          paddingBottom: 1
-        }}>
-        {title}
-      </Typography>
+    <div className="card card--content">
+      <h1 className="t-h4 content-card__title">{title}</h1>
       {children}
-    </Card>
+    </div>
   );
 }
 
 export function ContentCardLead(props: PropsWithChildren<unknown>) {
   return (
-    <Typography
-      variant="h5"
-      align="left"
-      component="div"
-      sx={{
-        color: "text.secondary",
-        "& p": { m: 0, font: "inherit" },
-        "& p + p": { mt: 2 }
-      }}>
-      {props.children}
-    </Typography>
+    <div className="t-h5 content-lead rich">{props.children}</div>
   );
 }
 
@@ -46,9 +25,9 @@ export function ContentCardGrid({
   padded = false,
 }: PropsWithChildren<{ padded?: boolean }>) {
   return (
-    <Grid container sx={{ pt: padded ? 1 : 0 }} size={12}>
+    <div className={"grid g-content" + (padded ? " g-content--padded" : "")}>
       {children}
-    </Grid>
+    </div>
   );
 }
 
@@ -57,38 +36,12 @@ export function ContentCardGridItem({
   title,
 }: PropsWithChildren<{ title: ReactNode }>) {
   return (
-    <Grid
-      container
-      size={{
-        md: 6,
-        sm: 12,
-        xs: 12
-      }}>
-      <Grid
-        container
-        sx={{
-          justifyItems: "start",
-          justifyContent: "start",
-          flexDirection: "column",
-          m: 1,
-          p: 1
-        }}>
-        <Typography variant="h5" align="left" component="h1" color="primary">
-          {title}
-        </Typography>
-        <Typography
-          variant="h6"
-          align="left"
-          component="div"
-          sx={{
-            color: "text.secondary",
-            "& p": { m: 0, font: "inherit" },
-            "& p + p": { mt: 2 }
-          }}>
-          {children}
-        </Typography>
-      </Grid>
-    </Grid>
+    <div className="content-item-outer">
+      <div className="content-item">
+        <h1 className="t-h5 content-item__title">{title}</h1>
+        <div className="t-h6 rich content-item__text">{children}</div>
+      </div>
+    </div>
   );
 }
 
@@ -105,44 +58,30 @@ export function Resource({
   title: ReactNode;
 }>) {
   return (
-    <Grid
-      container
-      size={{
-        md: 6,
-        xs: 12
-      }}>
-      <Grid
-        container
-        sx={{
-          justifyItems: "start",
-          justifyContent: "start",
-          flexDirection: "column",
-          m: 1,
-          px: 1,
-          pb: { xs: 8, sm: 42, md: 10, lg: 1 }
-        }}>
-        <Link href={link} target="_blank">
-          <Typography variant="h5" align="left" component="h1">
-            {title}
-          </Typography>
-        </Link>
-        <Typography
-          variant="h6"
-          align="left"
-          component="div"
-          sx={{
-            color: "text.secondary",
-            "& p": { m: 0, font: "inherit" },
-            "& p + p": { mt: 2 }
-          }}>
-          {children}
-        </Typography>
-        {img && (
-          <Link href={link} target="_blank">
-            <RespImage src={img} loading={loading} sizes="60vh" />
-          </Link>
-        )}
-      </Grid>
-    </Grid>
+    <div className="resource">
+      <a
+        href={link}
+        target="_blank"
+        rel="noreferrer"
+        className="resource__title"
+      >
+        <h1 className="t-h5">{title}</h1>
+      </a>
+      <div className="t-h6 rich resource__text">{children}</div>
+      {img ? (
+        <a
+          href={link}
+          target="_blank"
+          rel="noreferrer"
+          className="resource__image"
+        >
+          <RespImage
+            src={img}
+            loading={loading}
+            sizes="(max-width: 900px) 100vw, 50vw"
+          />
+        </a>
+      ) : null}
+    </div>
   );
 }

@@ -1,6 +1,4 @@
 import React, { ReactNode } from "react";
-import { Card, Stack, Typography } from "@mui/material";
-import Grid from "@mui/material/Grid";
 import { PropsWithChildren } from "react";
 
 import StyledButton from "./StyledButton";
@@ -17,47 +15,18 @@ type HeaderCardProps = {
 
 export default function HeaderCard(props: PropsWithChildren<HeaderCardProps>) {
   return (
-    <Grid size={12}>
-      <Card sx={{ mb: 4, p: 2, mx: 0 }}>
-        <Typography
-          variant="h4"
-          align="left"
-          component="h1"
-          sx={{
-            color: "text.secondary",
-            paddingBottom: 2,
-            textAlign: "center"
-          }}>
-          {props.title}
-        </Typography>
-        <Typography
-          variant="h6"
-          align="left"
-          component="div"
-          sx={{
-            color: "text.secondary",
-            "& p": { m: 0, font: "inherit" },
-            "& p + p": { mt: 2 }
-          }}>
-          {props.children}
-        </Typography>
-        <Stack
-          direction="row"
-          sx={{
-            justifyContent: "center",
-            alignContent: "center",
-            pb: 0,
-            mb: 0
-          }}>
-          {props.buttons?.map((button) => (
-            <StyledButton
-              link={button.link}
-              key={button.link}
-              title={button.title}
-            />
-          ))}
-        </Stack>
-      </Card>
-    </Grid>
+    <div className="card card--header">
+      <h1 className="t-h4 card__title--centered">{props.title}</h1>
+      <div className="t-h6 rich header-card__text">{props.children}</div>
+      <div className="button-row">
+        {props.buttons?.map((button) => (
+          <StyledButton
+            link={button.link}
+            key={button.link}
+            title={button.title}
+          />
+        ))}
+      </div>
+    </div>
   );
 }

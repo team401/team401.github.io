@@ -1,29 +1,10 @@
-import {
-  Box,
-  Card,
-  CardActions,
-  CardContent,
-  Link,
-  Paper,
-  Typography,
-} from "@mui/material";
-import Grid from "@mui/material/Grid";
 import type { PropsWithChildren, ReactNode } from "react";
 
 import RespImage from "./RespImage";
 import StyledButton from "./StyledButton";
 
 export function ImageTextGrid(props: PropsWithChildren<unknown>) {
-  return (
-    <Grid
-      container
-      rowSpacing={{ xs: 0, md: 5 }}
-      columnSpacing={{ xs: 0, md: 2 }}
-      sx={{ pt: 0, mt: 0 }}
-    >
-      {props.children}
-    </Grid>
-  );
+  return <div className="grid g-imagetext">{props.children}</div>;
 }
 
 export function ImageTextSection({
@@ -42,110 +23,43 @@ export function ImageTextSection({
 }>) {
   if (link && actionTitle) {
     return (
-      <Grid container columnSpacing={{ xs: 0, md: 3 }} sx={{ pt: 5 }}>
-        <Grid
-          size={{ xs: 12, md: 6 }}
-          sx={{
-            marginBottom: { xs: 1, md: 0 },
-            textAlign: "center"
-          }}>
-          <Link href={link} target="_blank">
-            <RespImage src={img} loading={loading} />
-          </Link>
-        </Grid>
-        <Grid size={{ xs: 12, md: 6 }} sx={{
-          marginBottom: { xs: 5, md: 0 }
-        }}>
-          <Card
-            sx={{
-              minHeight: "100%",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              mx: 0,
-              p: 1,
-            }}
+      <div className="grid g-section section--card">
+        <div className="half section__media">
+          <a
+            className="section__image-link"
+            href={link}
+            target="_blank"
+            rel="noreferrer"
           >
-            <CardContent sx={{ minHeight: "100%" }}>
-              <Typography
-                variant="h4"
-                align="left"
-                component="h1"
-                sx={{
-                  color: "text.secondary",
-                  paddingBottom: 2
-                }}>
-                {title}
-              </Typography>
-              <Typography
-                variant="body1"
-                align="left"
-                component="div"
-                sx={{
-                  color: "text.secondary",
-                  fontSize: "large",
-                  "& p": { m: 0, font: "inherit" },
-                  "& p + p": { mt: 2 }
-                }}>
-                {children}
-              </Typography>
-            </CardContent>
-            <CardActions sx={{ p: 0 }}>
-              <Box
-                sx={{
-                  justifyContent: "center",
-                  textAlign: "center",
-                  minWidth: "100%",
-                  px: 0,
-                  pb: 1
-                }}>
-                <StyledButton link={link} title={actionTitle} />
-              </Box>
-            </CardActions>
-          </Card>
-        </Grid>
-      </Grid>
+            <RespImage src={img} loading={loading} />
+          </a>
+        </div>
+        <div className="half section__body">
+          <div className="card section-card">
+            <div className="section-card__content">
+              <h1 className="t-h4 section-card__title">{title}</h1>
+              <div className="t-body1 section-card__text rich">{children}</div>
+            </div>
+            <div className="button-wrap">
+              <StyledButton link={link} title={actionTitle} />
+            </div>
+          </div>
+        </div>
+      </div>
     );
   }
 
   return (
-    <Grid container>
-      <Grid
-        size={{ xs: 12, md: 6 }}
-        sx={{
-          maxWidth: "100%",
-          marginBottom: { xs: 1, md: 0 }
-        }}>
+    <div className="grid g-section">
+      <div className="half section__media">
         <RespImage src={img} loading={loading} />
-      </Grid>
-      <Grid size={{ xs: 12, md: 6 }} sx={{
-        marginBottom: { xs: 6, md: 0 }
-      }}>
-        <Paper sx={{ p: 3, minHeight: "100%" }}>
-          <Typography
-            variant="h4"
-            align="left"
-            component="h1"
-            sx={{
-              color: "text.secondary",
-              paddingBottom: 2
-            }}>
-            {title}
-          </Typography>
-          <Typography
-            variant="body1"
-            align="left"
-            component="div"
-            sx={{
-              color: "text.secondary",
-              fontSize: "large",
-              "& p": { m: 0, font: "inherit" },
-              "& p + p": { mt: 2 }
-            }}>
-            {children}
-          </Typography>
-        </Paper>
-      </Grid>
-    </Grid>
+      </div>
+      <div className="half section__body">
+        <div className="paper">
+          <h1 className="t-h4 section__title">{title}</h1>
+          <div className="t-body1 t-body1--large rich">{children}</div>
+        </div>
+      </div>
+    </div>
   );
 }

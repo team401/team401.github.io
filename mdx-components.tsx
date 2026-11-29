@@ -1,16 +1,4 @@
 import type { ComponentPropsWithoutRef } from "react";
-import {
-  Box,
-  Divider,
-  Link,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from "@mui/material";
 import type { MDXComponents } from "mdx/types";
 
 function MdxLink({
@@ -21,165 +9,65 @@ function MdxLink({
   const isExternal = /^https?:\/\//.test(href);
 
   return (
-    <Link
+    <a
+      className="mdx-a"
       href={href}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
       {...props}
     >
       {children}
-    </Link>
+    </a>
   );
 }
 
 const mdxComponents: MDXComponents = {
   wrapper: ({ children }) => <>{children}</>,
-  h1: ({ children }) => (
-    <Typography
-      variant="h3"
-      component="h1"
-      color="primary"
-      sx={{ mt: 0, mb: 2, fontWeight: 800 }}
-    >
-      {children}
-    </Typography>
+  h1: ({ children }: ComponentPropsWithoutRef<"h1">) => (
+    <h1 className="mdx-h1">{children}</h1>
   ),
-  h2: ({ children }) => (
-    <Typography
-      variant="h4"
-      component="h2"
-      color="text.secondary"
-      sx={{ mt: 5, mb: 1.5, fontWeight: 700 }}
-    >
-      {children}
-    </Typography>
+  h2: ({ children }: ComponentPropsWithoutRef<"h2">) => (
+    <h2 className="mdx-h2">{children}</h2>
   ),
-  h3: ({ children }) => (
-    <Typography
-      variant="h5"
-      component="h3"
-      color="text.secondary"
-      sx={{ mt: 4, mb: 1.25, fontWeight: 700 }}
-    >
-      {children}
-    </Typography>
+  h3: ({ children }: ComponentPropsWithoutRef<"h3">) => (
+    <h3 className="mdx-h3">{children}</h3>
   ),
-  h4: ({ children }) => (
-    <Typography
-      variant="h6"
-      component="h4"
-      color="text.secondary"
-      sx={{ mt: 3, mb: 1, fontWeight: 700 }}
-    >
-      {children}
-    </Typography>
+  h4: ({ children }: ComponentPropsWithoutRef<"h4">) => (
+    <h4 className="mdx-h4">{children}</h4>
   ),
-  p: ({ children }) => (
-    <Typography
-      variant="body1"
-      component="p"
-      sx={{ mb: 2, lineHeight: 1.75, fontSize: { xs: "1rem", sm: "1.08rem" } }}
-    >
-      {children}
-    </Typography>
+  p: ({ children }: ComponentPropsWithoutRef<"p">) => (
+    <p className="mdx-p">{children}</p>
   ),
   a: MdxLink,
-  ul: ({ children }) => (
-    <Box component="ul" sx={{ mt: 0, mb: 2, pl: 3 }}>
-      {children}
-    </Box>
+  ul: ({ children }: ComponentPropsWithoutRef<"ul">) => (
+    <ul className="mdx-list">{children}</ul>
   ),
-  ol: ({ children }) => (
-    <Box component="ol" sx={{ mt: 0, mb: 2, pl: 3 }}>
-      {children}
-    </Box>
+  ol: ({ children }: ComponentPropsWithoutRef<"ol">) => (
+    <ol className="mdx-list">{children}</ol>
   ),
-  li: ({ children }) => (
-    <Typography component="li" sx={{ mb: 0.75, lineHeight: 1.7 }}>
-      {children}
-    </Typography>
+  li: ({ children }: ComponentPropsWithoutRef<"li">) => (
+    <li className="mdx-li">{children}</li>
   ),
-  blockquote: ({ children }) => (
-    <Box
-      component="blockquote"
-      sx={{
-        my: 3,
-        mx: 0,
-        pl: 2,
-        borderLeft: 4,
-        borderColor: "secondary.main",
-        color: "text.secondary",
-      }}
-    >
-      {children}
-    </Box>
+  blockquote: ({ children }: ComponentPropsWithoutRef<"blockquote">) => (
+    <blockquote className="mdx-blockquote">{children}</blockquote>
   ),
-  code: ({ children }) => (
-    <Box
-      component="code"
-      sx={{
-        px: 0.5,
-        py: 0.25,
-        borderRadius: 0.5,
-        bgcolor: "grey.100",
-        color: "primary.main",
-        fontFamily: "monospace",
-        fontSize: "0.9em",
-      }}
-    >
-      {children}
-    </Box>
+  code: ({ children }: ComponentPropsWithoutRef<"code">) => (
+    <code className="mdx-code">{children}</code>
   ),
-  pre: ({ children }) => (
-    <Box
-      component="pre"
-      sx={{
-        my: 3,
-        p: 2,
-        overflowX: "auto",
-        borderRadius: 1,
-        bgcolor: "grey.900",
-        color: "grey.100",
-        fontSize: "0.95rem",
-        lineHeight: 1.6,
-        "& code": {
-          p: 0,
-          bgcolor: "transparent",
-          color: "inherit",
-        },
-      }}
-    >
-      {children}
-    </Box>
+  pre: ({ children }: ComponentPropsWithoutRef<"pre">) => (
+    <pre className="mdx-pre">{children}</pre>
   ),
-  hr: () => <Divider sx={{ my: 4 }} />,
-  img: (props) => (
-    <Box
-      component="img"
-      sx={{
-        display: "block",
-        maxWidth: "100%",
-        height: "auto",
-        my: 3,
-        borderRadius: 1,
-      }}
-      {...props}
-    />
+  hr: () => <hr className="mdx-hr" />,
+  img: (props: ComponentPropsWithoutRef<"img">) => (
+    <img className="mdx-img" {...props} alt={props.alt ?? ""} />
   ),
-  table: ({ children }) => (
-    <TableContainer component={Box} sx={{ my: 3, overflowX: "auto" }}>
-      <Table size="small">{children}</Table>
-    </TableContainer>
+  table: ({ children }: ComponentPropsWithoutRef<"table">) => (
+    <div className="mdx-table-wrap">
+      <table className="mdx-table">{children}</table>
+    </div>
   ),
-  thead: ({ children }) => <TableHead>{children}</TableHead>,
-  tbody: ({ children }) => <TableBody>{children}</TableBody>,
-  tr: ({ children }) => <TableRow>{children}</TableRow>,
-  th: ({ children }) => (
-    <TableCell component="th" sx={{ fontWeight: 700 }}>
-      {children}
-    </TableCell>
-  ),
-  td: ({ children }) => <TableCell>{children}</TableCell>,
+  th: ({ children }: ComponentPropsWithoutRef<"th">) => <th>{children}</th>,
+  td: ({ children }: ComponentPropsWithoutRef<"td">) => <td>{children}</td>,
 };
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {

@@ -1,6 +1,4 @@
 import * as React from "react";
-import Grid from "@mui/material/Grid";
-import { Box, Typography, Card, CardContent, CardActions } from "@mui/material";
 
 import { firstSections } from "./FirstData";
 import HeaderCard from "../components/HeaderCard";
@@ -44,102 +42,38 @@ export default function AboutFirst() {
           groups and backgrounds.
         </>
       </HeaderCard>
-      <Grid
-        container
-        rowSpacing={{ xs: 0, md: 5 }}
-        columnSpacing={{ xs: 0, md: 2 }}
-        sx={{ pt: 0, mt: 0 }}
-      >
+      <div className="grid g-first">
         {firstSections.map((section) => (
-          <Grid container key={section.link}>
-            <Grid
-              size={{ xs: 12, md: 6 }}
-              sx={{
-                maxWidth: "100%",
-                marginBottom: { xs: 1, md: 0 }
-              }}>
-              <RespImage src={section.img.src} loading={section.loading} />
-            </Grid>
-            <Grid size={{ xs: 12, md: 6 }} sx={{
-              marginBottom: { xs: 6, md: 0 }
-            }}>
-              <Card
-                sx={{
-                  minHeight: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  mx: 0,
-                  p: 1,
-                }}
-              >
-                <CardContent sx={{ minHeight: "100%" }}>
-                  <Typography
-                    variant="h5"
-                    align="center"
-                    component="h1"
-                    sx={{
-                      color: "text.secondary",
-                      paddingBottom: 0
-                    }}>
+          <div className="grid g-section" key={section.link}>
+            <div className="half section__media">
+              <RespImage src={section.img} loading={section.loading} />
+            </div>
+            <div className="half section__body">
+              <div className="card section-card">
+                <div className="section-card__content">
+                  <h1 className="t-h5 first-card__title">
                     {section.heading}
-                  </Typography>
-                  <Box
-                    sx={{
-                      alignItems: "center",
-                      justifyContent: "center",
-                      paddingBottom: 1,
-                      display: "flex",
-                      gap: "2rem",
-                    }}>
-                    <Typography
-                      variant="h6"
-                      component="h1"
-                      noWrap
-                      sx={{
-                        color: "text.secondary"
-                      }}
-                    >
+                  </h1>
+                  <div className="first-meta">
+                    <h1 className="t-h6 first-meta__item">
                       Ages: {section.ages}
-                    </Typography>
-                    <Typography
-                      variant="h6"
-                      component="h1"
-                      noWrap
-                      sx={{
-                        color: "text.secondary"
-                      }}
-                    >
+                    </h1>
+                    <h1 className="t-h6 first-meta__item">
                       Grades: {section.grades}
-                    </Typography>
-                  </Box>
-                  <Typography
-                    variant="body1"
-                    align="left"
-                    component="p"
-                    sx={{
-                      color: "text.secondary",
-                      fontSize: "large"
-                    }}>
+                    </h1>
+                  </div>
+                  <p className="t-body1--large first-card__text">
                     {section.para}
-                  </Typography>
-                </CardContent>
-                <CardActions sx={{ p: 0 }}>
-                  <Box
-                    sx={{
-                      justifyContent: "center",
-                      textAlign: "center",
-                      minWidth: "100%",
-                      p: 0
-                    }}>
-                    <StyledButton link={section.link} title="Find out more" />
-                  </Box>
-                </CardActions>
-              </Card>
-            </Grid>
-          </Grid>
+                  </p>
+                </div>
+                <div className="button-wrap button-wrap--flush">
+                  <StyledButton link={section.link} title="Find out more" />
+                </div>
+              </div>
+            </div>
+          </div>
         ))}
-      </Grid>
+      </div>
     </Page>
   );
 }

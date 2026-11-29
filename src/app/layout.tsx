@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import * as React from "react";
-import { Suspense } from "react";
-import { CssBaseline, GlobalStyles, ThemeProvider, Toolbar } from "@mui/material";
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
+import "react-medium-image-zoom/dist/styles.css";
+import uiCss from "./ui.css?inline";
 
 import AppBarMemo from "./components/TeamAppBar";
 import ScrollToTop from "./components/ScrollToTop";
 import FooterMemo from "./components/Footer";
-import theme from "./theme";
 
 export const metadata: Metadata = {
   title: "FRC Team 401",
@@ -21,27 +19,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: uiCss }} />
+      </head>
       <body>
-        <AppRouterCacheProvider>
-          <ThemeProvider theme={theme}>
-            <CssBaseline />
-            <GlobalStyles
-              styles={{
-                "button::-moz-focus-inner": {
-                  border: 0,
-                  padding: 0,
-                },
-              }}
-            />
-            <AppBarMemo />
-            <ScrollToTop />
-            <Toolbar />
-            <Suspense fallback={<div style={{ height: "100vh" }}></div>}>
-              {children}
-            </Suspense>
-            <FooterMemo />
-          </ThemeProvider>
-        </AppRouterCacheProvider>
+        <AppBarMemo />
+        <ScrollToTop />
+        <div className="toolbar-spacer" aria-hidden="true" />
+        {children}
+        <FooterMemo />
       </body>
     </html>
   );
