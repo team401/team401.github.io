@@ -56,7 +56,7 @@ export function Sponsor({
         href={link}
         target="_blank"
         rel="noreferrer"
-        className="sponsor-link"
+        className="sponsor-logo-link"
         aria-label={name}
       >
         <RespImage
