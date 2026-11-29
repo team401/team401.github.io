@@ -5,6 +5,8 @@ export default defineConfig({
   worker: defineWorker({
     name: "team401-website",
     domains: ["team401.org"],
+    workersDev: true,
+    previewUrls: true,
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-11-28",
     compatibilityFlags: ["nodejs_compat"],
