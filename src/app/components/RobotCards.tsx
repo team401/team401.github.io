@@ -32,6 +32,8 @@ export function Robot({
   techBinder?: string;
   year: number;
 }>) {
+  const zoomSrc = transformedImage(full, 2400);
+
   return (
     <div className="grid g-robot robot">
       <div
@@ -40,7 +42,9 @@ export function Robot({
         }
       >
         <div className="robot__zoom">
-          <Zoom zoomImg={{ src: transformedImage(full, 2400) }}>
+          <Zoom
+            zoomImg={{ src: zoomSrc, srcSet: zoomSrc, sizes: "100vw" }}
+          >
             <RespImage src={img} loading={loading} />
           </Zoom>
         </div>
